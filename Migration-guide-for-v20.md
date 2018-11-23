@@ -1,5 +1,3 @@
-# V20 Migration Guide
-
 Version 20 of stripe-dotnet contains some very sizable breaking changes.
 
 The major reason that we moved forward on them was to clean up the abstraction
