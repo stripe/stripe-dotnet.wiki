@@ -53,7 +53,8 @@ if (event.Type == "source.chargeable")
 {
     Source source = event.Data.Object as Source;
     // Do something with source
-} else if (event.Type == "invoice.created")
+}
+else if (event.Type == "invoice.created")
 {
     Invoice invoice = event.Data.Object as Invoice;
     // Do something with invoice
