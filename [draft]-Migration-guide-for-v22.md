@@ -123,5 +123,3 @@ You can now call `ToJson()` on any instance of a `StripeEntity` to get a JSON re
 ### SourceLink support
 
 The library now supports [SourceLink](https://github.com/dotnet/sourcelink), which should improve your debugging experience.
-
-## Other updates and fixes
