@@ -81,6 +81,10 @@ The following properties have been renamed:
 
 - `ValueList.Updated` and `ValueList.UpdatedBy` have been removed. The API no longer returns these properties.
 
+### Constants are now static read-only properties
+
+String constants (e.g. `Event.ChargeCreated`) are now declared as static read-only properties. For the most part, this requires no change on your part, save for `switch` statements. C# only accepts constant values in `switch` statements, so you will have to replace the various `switch / case` with `if / else if` to achieve the same effect.
+
 ## New features
 
 ### Auto-pagination
