@@ -6,8 +6,8 @@ Version 26 of Stripe.net contains a large number of changes. This guide will hel
 
 The `HttpMessageHandler` and `Timeout` properties on `StripeConfiguration` are gone. In order to use custom message handlers or set other properties, you can now provide your own `System.Net.HttpClient` client instance:
 ```c#
-StripeConfiguration.StripeClient = new StripeClient(
-  new HttpClient(new System.Net.HttpClient(messageHandler)));
+StripeConfiguration.StripeClient = new StripeClient(new HttpClient(
+  new System.Net.HttpClient(messageHandler)));
 ```
 
 ### Polymorphic parameters
