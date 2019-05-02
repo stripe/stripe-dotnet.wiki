@@ -98,7 +98,7 @@ Here is the list of special property values that you'll need to update in your c
 
 ## Upcoming deprecations
 
-The following `Set` methods on `StripeConfiguration` are deprecated and have been replaced by properties. Please update your code to use the properties instead, as the methods will be removed in a future major version:
+- The following `Set` methods on `StripeConfiguration` are deprecated and have been replaced by properties. Please update your code to use the properties instead, as the methods will be removed in a future major version:
 
 | Method name | Property name |
 |---|---|
@@ -106,6 +106,8 @@ The following `Set` methods on `StripeConfiguration` are deprecated and have bee
 | `SetApiKey()` | `ApiKey` |
 | `SetConnectKey()` | `ConnectBase` |
 | `SetFilesBase()` | `FilesBase` |
+
+- `RequestOptions.StripeConnectAccountId` is deprecated in favor of `RequestOptions.StripeAccount`.
 
 ## New features
 
