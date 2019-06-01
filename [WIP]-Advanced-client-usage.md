@@ -1,6 +1,6 @@
 This page illustrates some advanced usages of `StripeClient` and `SystemNetHttpClient`.
 
-### Using a proxy
+### Using a proxy server
 
 ```c#
 using System.Net;
@@ -23,5 +23,31 @@ StripeConfiguration.StripeClient = stripeClient;
 
 ### Using a custom message handler
 
+```c#
+using System.Net.Http;
+using Stripe;
+
+var handler = new Xamarin.Android.Net.AndroidClientHandler();
+var httpClient = new HttpClient(handler);
+
+var stripeClient = new StripeClient(
+    stripeApiKey,
+    httpClient: new SystemNetHttpClient(httpClient)
+);
+StripeConfiguration.StripeClient = stripeClient;
+```
+
 ### Using custom base URLs
 
+This is useful to send requests to a local server, e.g. [stripe-mock](https://github.com/stripe/stripe-mock):
+
+```c#
+using Stripe;
+
+var stripeClient = new StripeClient(
+    stripeApiKey,
+    apiBase: "http://localhost:12111",
+    filesBase: "http://localhost:12111",
+);
+StripeConfiguration.StripeClient = stripeClient;
+```
