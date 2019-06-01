@@ -123,6 +123,10 @@ Here is the list of special property values that you'll need to update in your c
 
 ## New features
 
+### Advanced client usage
+
+TODO
+
 ### Automatic request retries
 
 The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by setting `StripeConfiguration.MaxNetworkRetries` to a non-zero value. `2` or `3` are reasonable values.
