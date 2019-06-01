@@ -1,20 +1,33 @@
 Version 27 of Stripe.net contains a large number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v27.
 
+#### Table of Contents  
+- [Breaking changes](#breaking-changes)  
+   - Changes to `StripeConfiguration`
+   - Polymorphic parameters
+   - Removals
+   - Type changes
+   - Name changes
+- Upcoming deprecations
+- New features
+    - Automatic request retries
+    - Improved OAuth support
+
 ## Breaking changes
 
 ### Changes to `StripeConfiguration`
 
 The `HttpMessageHandler` and `Timeout` properties on `StripeConfiguration` are gone. In order to use custom message handlers or set other properties, you can now provide your own `System.Net.HttpClient` client instance:
 ```c#
-StripeConfiguration.StripeClient = new StripeClient(new HttpClient(
-  new System.Net.HttpClient(messageHandler)));
+StripeConfiguration.StripeClient = new StripeClient(
+    apiKey,  
+    httpClient: new HttpClient(new System.Net.HttpClient(messageHandler)));
 ```
 
 ### Polymorphic parameters
 
 Previously, polymorphic parameters (i.e. request parameters that can be two or more different types) were represented in the library by different properties. For instance, the options class for most list requests had a `Created` property typed as `DateTime` and a `CreatedRange` property typed as `DateRangeOptions`.
 
-In v26, all polymorphic parameters are now represented by a single property that can accept either type (e.g. `Created` on a list options class can now be either a `DateTime` or a `DateRangeOptions`). In addition, some properties that were using boolean flags are now represented by enums.
+In v26, all polymorphic parameters are now represented by a single property that can transparently accept either type (e.g. `Created` on a list options class can now be either a `DateTime` or a `DateRangeOptions`). In addition, some properties that were using boolean flags are now represented by enums.
 
 Here is the list of properties that you'll need to rename in your code:
 
@@ -73,16 +86,15 @@ Here is the list of special property values that you'll need to update in your c
 `UpcomingInvoiceOptions` | `SubscriptionBillingCycleAnchorNow = true` | `SubscriptionBillingCycleAnchor = SubscriptionBillingCycleAnchor.Now`
 `UpcomingInvoiceOptions` | `SubscriptionBillingCycleAnchorUnchanged = true` | `SubscriptionBillingCycleAnchor = SubscriptionBillingCycleAnchor.Unchanged`
 
-
 ### Removals
 
-- The `Mapper` class is gone. In order to deserialize resources, you can use either `Resource.FromJson()` or `Newtonsoft.Json.JsonConvert.DeserializeObject<Resource>()` (where `Resource` is any Stripe entity class, e.g. `Charge` or `PaymentIntent`).
+- The `Mapper` class is gone. In order to deserialize resources, you can use either `Entity.FromJson()` or `Newtonsoft.Json.JsonConvert.DeserializeObject<Entity>()` (where `Entity` is any Stripe entity class, e.g. `Charge` or `PaymentIntent`).
 
 - The properties for the string and expanded versions of expandable fields (e.g. `CustomerId` and `Customer` on `Charge`) no longer have setters.
 
 - The `Invoice` and `InvoiceChargeReason` properties on `PaymentIntentConfirmOptions` are removed.
 
-- The `PaymentIntentLastPaymentError` class is removed. 
+- The `PaymentIntentLastPaymentError` class is removed.
 
 ### Type changes
 
@@ -113,11 +125,7 @@ Here is the list of special property values that you'll need to update in your c
 
 ### Automatic request retries
 
-The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by setting `StripeConfiguration.MaxNetworkRetries` to a non-zero value. `3` is a reasonable value.
-
-### Telemetry
-
-The library can now report request latencies to Stripe. This will help us improve the API's overall latency. This is disabled by default, to enable it simply set `StripeConfiguration.EnableTelemetry` to `true`.
+The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by setting `StripeConfiguration.MaxNetworkRetries` to a non-zero value. `2` or `3` are reasonable values.
 
 ### Improved OAuth support
 
