@@ -2,15 +2,15 @@ Version 27 of Stripe.net contains a large number of changes. This guide will hel
 
 #### Table of Contents  
 - [Breaking changes](#breaking-changes)  
-   - Changes to `StripeConfiguration`
-   - Polymorphic parameters
-   - Removals
-   - Type changes
-   - Name changes
-- Upcoming deprecations
-- New features
-    - Automatic request retries
-    - Improved OAuth support
+   - [Changes to `StripeConfiguration`](#changes-to-stripeconfiguration)
+   - [Polymorphic parameters](#polymorphic-parameters)
+   - [Removals](#removals)
+   - [Type changes](#type-changes)
+   - [Name changes](#name-changes)
+- [Upcoming deprecations](#upcoming-deprecations)
+- [New features](#new-features)
+    - [Automatic request retries](#automatic-request-retries)
+    - [Improved OAuth support](#improved-oauth-support)
 
 ## Breaking changes
 
