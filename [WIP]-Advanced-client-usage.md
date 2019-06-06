@@ -25,6 +25,8 @@ StripeConfiguration.StripeClient = stripeClient;
 
 ### Using a custom message handler
 
+E.g. to use Xamarin's [`AndroidClientHandler`](https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/http-stack?tabs=macos#androidclienthandler):
+
 ```c#
 using System.Net.Http;
 using Stripe;
@@ -41,7 +43,7 @@ StripeConfiguration.StripeClient = stripeClient;
 
 ### Using custom base URLs
 
-This is useful to send requests to a local server, e.g. [stripe-mock](https://github.com/stripe/stripe-mock):
+This is useful to send API requests to a local server, e.g. [stripe-mock](https://github.com/stripe/stripe-mock):
 
 ```c#
 using Stripe;
