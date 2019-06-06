@@ -1,6 +1,6 @@
 This page illustrates some advanced usages of `StripeClient` and `SystemNetHttpClient`.
 
-Note: this documentation applies to Stripe.net v27.0.0 or more recent.
+**Note:** this documentation applies to Stripe.net v27.0.0 or more recent.
 
 ### Using a proxy server
 
@@ -52,6 +52,18 @@ var stripeClient = new StripeClient(
     stripeApiKey,
     apiBase: "http://localhost:12111",
     filesBase: "http://localhost:12111",
+);
+StripeConfiguration.StripeClient = stripeClient;
+```
+
+### Enabling automatic request retries
+
+```c#
+using Stripe;
+
+var stripeClient = new StripeClient(
+    stripeApiKey,
+    httpClient: new SystemNetHttpClient(maxNetworkRetries: 2)
 );
 StripeConfiguration.StripeClient = stripeClient;
 ```
