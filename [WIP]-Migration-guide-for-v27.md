@@ -125,11 +125,11 @@ Here is the list of special property values that you'll need to update in your c
 
 ### Advanced client usage
 
-TODO
+The library now supports passing custom HTTP clients. This makes it easier to customize HTTP-related settings, or mock things out in tests. Please refer to the [Advanced client usage](/stripe/stripe-dotnet/wiki/Advanced-client-usage) wiki page for more information.
 
 ### Automatic request retries
 
-The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by setting `StripeConfiguration.MaxNetworkRetries` to a non-zero value. `2` or `3` are reasonable values.
+The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by creating a `SystemNetHttpClient` instance and passing 
 
 ### Improved OAuth support
 
