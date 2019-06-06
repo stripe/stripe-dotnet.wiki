@@ -1,5 +1,7 @@
 This page illustrates some advanced usages of `StripeClient` and `SystemNetHttpClient`.
 
+Note: this documentation applies to Stripe.net v27.0.0 or more recent.
+
 ### Using a proxy server
 
 ```c#
