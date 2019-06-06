@@ -129,7 +129,9 @@ The library now supports passing custom HTTP clients. This makes it easier to cu
 
 ### Automatic request retries
 
-The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by creating a `SystemNetHttpClient` instance and passing 
+The library can now automatically retry certain failed requests (on timeouts, or if the API returns an unexpected error). This behavior is disabled by default. You can enable it by creating a `SystemNetHttpClient` instance and setting `maxNetworkRetries` to a non-zero value. We don't recommend setting this higher than `2` or `3`.
+
+See the [Advanced client usage](/stripe/stripe-dotnet/wiki/Advanced-client-usage#enabling-automatic-request-retries) wiki page for an example of how to enable automatic request retries.
 
 ### Improved OAuth support
 
