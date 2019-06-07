@@ -7,8 +7,10 @@ Version 27 of Stripe.net contains a large number of changes. This guide will hel
    - [Removals](#removals)
    - [Type changes](#type-changes)
    - [Name changes](#name-changes)
+   - [Method signature changes](#method-signature-changes)
 - [Upcoming deprecations](#upcoming-deprecations)
 - [New features](#new-features)
+    - [Advanced client usage](#advanced-client-usage)
     - [Automatic request retries](#automatic-request-retries)
     - [Improved OAuth support](#improved-oauth-support)
 
@@ -16,18 +18,15 @@ Version 27 of Stripe.net contains a large number of changes. This guide will hel
 
 ### Changes to `StripeConfiguration`
 
-The `HttpMessageHandler` and `Timeout` properties on `StripeConfiguration` are gone. In order to use custom message handlers or set other properties, you can now provide your own `System.Net.HttpClient` client instance:
-```c#
-StripeConfiguration.StripeClient = new StripeClient(
-    apiKey,  
-    httpClient: new HttpClient(new System.Net.HttpClient(messageHandler)));
-```
+- The `HttpMessageHandler` and `Timeout` properties on `StripeConfiguration` are gone. In order to use custom message handlers or set other properties, you can now provide your own `System.Net.HttpClient` client instance (cf. [Advanced client usage](#advanced-client-usage)).
+
+- Similarly, the `SetApiBase`, `SetConnectBase` and `SetFilesBase` method on `StripeConfiguration` are gone. You can change the base URLs by creating a custom `StripeClient` instance (cf. [Advanced client usage](#advanced-client-usage)).
 
 ### Polymorphic parameters
 
-Previously, polymorphic parameters (i.e. request parameters that can be two or more different types) were represented in the library by different properties. For instance, the options class for most list requests had a `Created` property typed as `DateTime` and a `CreatedRange` property typed as `DateRangeOptions`.
+Previously, polymorphic parameters (i.e. request parameters that can be two or more different types) were represented in the library by different properties. For instance, the options class for most list requests had a [`Created`](https://github.com/stripe/stripe-dotnet/blob/3c470d7b8767d8cecc21a19fdc4894a4ea6959ef/src/Stripe.net/Services/ListOptionsWithCreated.cs#L9) property typed as `DateTime` and a [`CreatedRange`](https://github.com/stripe/stripe-dotnet/blob/3c470d7b8767d8cecc21a19fdc4894a4ea6959ef/src/Stripe.net/Services/ListOptionsWithCreated.cs#L12) property typed as `DateRangeOptions`, even though both properties are sent as `created` in the API request and only one of them should be set.
 
-In v26, all polymorphic parameters are now represented by a single property that can transparently accept either type (e.g. `Created` on a list options class can now be either a `DateTime` or a `DateRangeOptions`). In addition, some properties that were using boolean flags are now represented by enums.
+In v27, all polymorphic parameters are now represented by a single property that can transparently accept either type (e.g. `Created` on a list options class can now be either a `DateTime` or a `DateRangeOptions`). In addition, some properties that were set using a separate boolean property are now represented by enums.
 
 Here is the list of properties that you'll need to rename in your code:
 
@@ -104,22 +103,40 @@ Here is the list of special property values that you'll need to update in your c
 
 - `PaymentIntent.LastPaymentError` is now a `StripeError`.
 
+- Constant values are now once again declared as `const` instead of `static`. This makes them usable in `switch` statements.
+
+### Method signature changes
+
+- `OAuthTokenService.Deauthorize` and `OAuthTokenService.DeauthorizeAsync` now accept a `OAuthTokenDeauthorizeOptions` instance instead of passing the client ID and Stripe user ID as strings directly.
+
 ### Name changes
 
 - The `DuplicateChargeDocumentation` property on `DisputeEvidenceOptions` is renamed to `DuplicateChargeDocumentationFileId`.
 
 ## Upcoming deprecations
 
-- The following `Set` methods on `StripeConfiguration` are deprecated and have been replaced by properties. Please update your code to use the properties instead, as the methods will be removed in a future major version:
-
-| Method name | Property name |
-|---|---|
-| `SetApiBase()` | `ApiBase` |
-| `SetApiKey()` | `ApiKey` |
-| `SetConnectKey()` | `ConnectBase` |
-| `SetFilesBase()` | `FilesBase` |
+- The `SetApiKey` method on `StripeConfiguration` is deprecated and has been replaced by the `ApiKey` property setter. Please update your code to use the property instead, as the method will be removed in a future major version.
 
 - `RequestOptions.StripeConnectAccountId` is deprecated in favor of `RequestOptions.StripeAccount`.
+
+- The `ExpandX` properties on services are deprecated in favor of `BaseOptions.AddExpand`. For instance, instead of doing this:
+```c#
+var invoiceService = new InvoiceService();
+invoiceService.ExpandSubscription = true;
+var invoice = invoiceService.Get("in_123");
+// use expanded invoice.Subscription
+```
+
+you should now do this instead:
+```c#
+var invoiceService = new InvoiceService();
+var options = new InvoiceGetOptions();
+options.AddExpand("subscription");
+var invoice = invoiceService.Get("in_123", options);
+// use expanded invoice.Subscription
+```
+
+One advantage of this new method is that you can expand at more than one level, e.g. `options.AddExpand("subscription.customer")`.
 
 ## New features
 
