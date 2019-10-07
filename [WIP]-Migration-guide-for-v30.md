@@ -49,6 +49,10 @@ The following obsolete properties and methods were removed:
 
 ### Type changes
 
+| Property | Old type | New type |
+|---|---|---|
+| `SetupIntentPaymentMethodOptionsOptions.Card` | `PaymentIntentPaymentMethodOptionsCardOptions` | `SetupIntentPaymentMethodOptionsCardOptions` |
+
 TODO
 
 ### Method signature changes
