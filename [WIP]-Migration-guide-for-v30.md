@@ -15,28 +15,35 @@ The following obsolete properties and methods were removed:
 
 | Removed property/method | Replacement |
 |---|---|
+| `ChargeCreateOptions.ApplicationFee ` | `ChargeCreateOptions.ApplicationFeeAmount` |
 | `Customer.AccountBalance` | `Customer.Balance` |
 | `Customer.TaxInfo` | `Customer.TaxIds` |
 | `Customer.TaxInfoVerification` | `Customer.TaxIds` |
-| `Invoice.Billing` | `Invoice.CollectionMethod` |
-| `PaymentIntent.AllowedSourceTypes` | `PaymentIntent.PaymentMethodTypes` |
-| `Subscription.Billing` | `Subscription.CollectionMethod` |
-| `Subscription.Start` | `Subscription.StartDate` |
-| `SubscriptionSchedule.Billing` | `SubscriptionSchedule.CollectionMethod` |
-| `ChargeCreateOptions.ApplicationFee ` | `ChargeCreateOptions.ApplicationFeeAmount` |
 | `CustomerCreateOptions.AccountBalance` | `CustomerCreateOptions.Balance` |
 | `CustomerCreateOptions.TaxInfo` | `CustomerCreateOptions.TaxIdData` |
 | `CustomerUpdateOptions.AccountBalance` | `CustomerUpdateOptions.Balance` |
 | `CustomerUpdateOptions.TaxInfo` | `CustomerUpdateOptions.TaxIdData` |
+| `Invoice.Billing` | `Invoice.CollectionMethod` |
 | `InvoiceCreateOptions.Billing` | `InvoiceCreateOptions.CollectionMethod` |
 | `InvoiceListOptions.Billing` | `InvoiceListOptions.CollectionMethod` |
 | `InvoiceListOptions.Date` | `InvoiceListOptions.Created` |
+| `Issuing.Card.Billing` | None (this field was never supported by the API) |
+| `PaymentIntent.AllowedSourceTypes` | `PaymentIntent.PaymentMethodTypes` |
 | `PaymentIntentCreateOptions.AllowedSourceTypes` | `PaymentIntentCreateOptions.PaymentMethodTypes` |
 | `PaymentIntentCreateOptions.OnBehalfOf` | None (this parameter was never supported by the API) |
-| `SubscriptionScheduleCreateOptions.Billing` | `SubscriptionScheduleCreateOptions.CollectionMethod` |
-| `SubscriptionScheduleUpdateOptions.Billing` | `SubscriptionScheduleUpdateOptions.CollectionMethod` |
+| `PlanTier.UnitAmountDecinal` | `PlanTier.UnitAmountDecimal` |
+| `RequestOptions.StripeConnectAccountId` | `RequestOptions.StripeAccount` |
+| `SourceAuBecsDebit.AccountNumber` | None (this field was never supported by the API) |
+| `SourceAuBecsDebit.Last3` | None (this field was never supported by the API) |
+| `StripeResponse.ResponseJson` | `StripeResponse.Content` |
+| `StripeResponse.RequestDate` | `StripeResponse.Date` |
+| `Subscription.Billing` | `Subscription.CollectionMethod` |
+| `Subscription.Start` | `Subscription.StartDate` |
 | `SubscriptionCreateOptions.Billing` | `SubscriptionCreateOptions.CollectionMethod` |
 | `SubscriptionListOptions.Billing` | `SubscriptionListOptions.CollectionMethod` |
+| `SubscriptionSchedule.Billing` | `SubscriptionSchedule.CollectionMethod` |
+| `SubscriptionScheduleCreateOptions.Billing` | `SubscriptionScheduleCreateOptions.CollectionMethod` |
+| `SubscriptionScheduleUpdateOptions.Billing` | `SubscriptionScheduleUpdateOptions.CollectionMethod` |
 | `SubscriptionUpdateOptions.Billing` | `SubscriptionUpdateOptions.CollectionMethod` |
 | `Terminal.ConnectionTokenCreateOptions.OperatorAccount` | None (the API no longer supports this parameter) |
 | `Terminal.LocationCreateOptions.OperatorAccount` | None (the API no longer supports this parameter) |
