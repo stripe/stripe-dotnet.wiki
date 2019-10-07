@@ -74,4 +74,41 @@ TODO
 
 ### Name changes
 
-TODO
+The following properties have been renamed to lose the `Id` or `FileId` suffix:
+
+| Old name | New name |
+|---|---|
+| `AccountSettingsBrandingOptions.IconFileId` | `AccountSettingsBrandingOptions.Icon` |
+| `AccountSettingsBrandingOptions.LogoFileId ` | `AccountSettingsBrandingOptions.Logo` |
+| `AccountLinkCreateOptions.AccountId ` | `AccountLinkCreateOptions.Account` |
+| `ApplicationFeeListOptions.ChargeId` | `ApplicationFeeListOptions.Charge` |
+| `BalanceTransactionListOptions.PayoutId ` | `BalanceTransactionListOptions.Payout` |
+| `BalanceTransactionListOptions.SourceId ` | `BalanceTransactionListOptions.Source` |
+| `ChargeCreateOptions.CustomerId` | `ChargeCreateOptions.Customer` |
+| `ChargeListOptions.CustomerId` | `ChargeListOptions.Customer` |
+| `ChargeListOptions.PaymentIntentId` | `ChargeListOptions.PaymentIntent` |
+| `Checkout.SessionCreateOptions.CustomerId ` | `Checkout.SessionCreateOptions.Customer` |
+| `Checkout.SessionSubscriptionDataItemOptions.PlanId ` | `Checkout.SessionSubscriptionDataItemOptions.Plan` |
+| `CreditNoteCreateOptions.InvoiceId` | `CreditNoteCreateOptions.Invoice` |
+| `CreditNoteCreateOptions.RefundId` | `CreditNoteCreateOptions.Refund` |
+| `CreditNoteListOptions.CustomerId` | `CreditNoteListOptions.Customer` |
+| `CreditNoteListOptions.InvoiceId` | `CreditNoteListOptions.Invoice` |
+| `CustomerCreateOptions.CouponId` | `CustomerCreateOptions.Coupon` |
+| `CustomerCreateOptions.PaymentMethodId` | `CustomerCreateOptions.PaymentMethod` |
+| `CustomerCreateOptions.PlanId` | `CustomerCreateOptions.Plan` |
+| `CustomerInvoiceSettingsOptions.DefaultPaymentMethodId` | `CustomerInvoiceSettingsOptions.DefaultPaymentMethod` |
+| `DisputeEvidenceOptions.CancellationPolicyFileId` | `DisputeEvidenceOptions.CancellationPolicy` |
+| `DisputeEvidenceOptions.CustomerCommunicationFileId` | `DisputeEvidenceOptions.CustomerCommunication` |
+| `DisputeEvidenceOptions.CustomerSignatureFileId` | `DisputeEvidenceOptions.CustomerSignature` |
+| `DisputeEvidenceOptions.DuplicateChargeDocumentationFileId` | `DisputeEvidenceOptions.DuplicateChargeDocumentation` |
+| `DisputeEvidenceOptions.DuplicateChargeFileId` | `DisputeEvidenceOptions.DuplicateCharge` |
+| `DisputeEvidenceOptions.ReceiptFileId` | `DisputeEvidenceOptions.Receipt` |
+| `DisputeEvidenceOptions.RefundPolicyFileId` | `DisputeEvidenceOptions.RefundPolicy` |
+| `DisputeEvidenceOptions.ServiceDocumentationFileId` | `DisputeEvidenceOptions.ServiceDocumentation` |
+| `DisputeEvidenceOptions.UncategorizedFileId` | `DisputeEvidenceOptions.Uncategorized` |
+| `EphemeralKeyCreateOptions.CustomerId` | `EphemeralKeyCreateOptions.Customer` |
+| `EphemeralKeyCreateOptions.IssuingCardId` | `EphemeralKeyCreateOptions.IssuingCard` |
+| `FileLinkCreateOptions.FileId` | `FileLinkCreateOptions.File` |
+| `FileLinkListOptions.FileId` | `FileLinkListOptions.File` |
+
+TODO: complete this
