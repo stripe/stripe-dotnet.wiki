@@ -11,7 +11,7 @@ Version 30 of Stripe.net contains a number of changes. This guide will help you 
 
 ### Removals
 
-The following obsolete properties and methods were removed:
+The following obsolete properties were removed:
 
 | Removed property/method | Replacement |
 |---|---|
