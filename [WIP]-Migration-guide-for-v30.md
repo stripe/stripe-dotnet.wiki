@@ -60,7 +60,13 @@ The following obsolete properties were removed:
 |---|---|---|
 | `SetupIntentPaymentMethodOptionsOptions.Card` | `PaymentIntentPaymentMethodOptionsCardOptions` | `SetupIntentPaymentMethodOptionsCardOptions` |
 
-TODO
+Additionally, the following types were formerly declared as C# `enum`s and are now subclasses of a new `StringEnum` class:
+
+- `PlanTierUpTo`
+- `SubscriptionBillingCycleAnchor`
+- `SubscriptionTrialEnd`
+
+This should have no impact on your integration, as the possible values can still be access with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
 
 ### Method signature changes
 
