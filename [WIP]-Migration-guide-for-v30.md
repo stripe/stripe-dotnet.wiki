@@ -55,6 +55,26 @@ The following obsolete properties were removed:
 | `Terminal.ReaderUpdateOptions.OperatorAccount` | None (the API no longer supports this parameter) |
 
 
+Additionally, all `ExpandX` properties on service classes have been removed. Please use `BaseOptions.AddExpand()` to request expansion of specific fields. For instance, instead of doing this:
+```c#
+var invoiceService = new InvoiceService();
+invoiceService.ExpandSubscription = true;
+var invoice = invoiceService.Get("in_123");
+// use expanded invoice.Subscription
+```
+
+you should now do this instead:
+```c#
+var invoiceService = new InvoiceService();
+var options = new InvoiceGetOptions();
+options.AddExpand("subscription");
+var invoice = invoiceService.Get("in_123", options);
+// use expanded invoice.Subscription
+```
+
+One advantage of this new method is that you can expand at more than one level, e.g. `options.AddExpand("subscription.customer")`.
+
+
 ### Name changes
 
 The following properties have been renamed:
