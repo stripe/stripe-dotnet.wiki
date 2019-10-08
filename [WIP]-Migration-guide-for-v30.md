@@ -5,7 +5,7 @@ Version 30 of Stripe.net contains a number of changes. This guide will help you 
    - [Removals](#removals)
    - [Type changes](#type-changes)
    - [Name changes](#name-changes)
-   - [Method signature changes](#method-signature-changes)
+   - [Behavior changes](#behavior-changes)
 
 ## Breaking changes
 
@@ -67,10 +67,6 @@ Additionally, the following types were formerly declared as C# `enum`s and are n
 - `SubscriptionTrialEnd`
 
 This should have no impact on your integration, as the possible values can still be access with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
-
-### Method signature changes
-
-TODO
 
 ### Name changes
 
@@ -208,4 +204,8 @@ The following properties have been renamed:
 | `UpcomingInvoiceOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
 | `UpcomingInvoiceOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
 
-TODO: complete this
+### Behavior changes
+
+- Calling `BankAccountService.List/ListAsync` or `CardService.List/ListAsync` with no parameters will now only return bank accounts/cards, as it should. Previously calling these methods with no parameters would fail to include the `object=bank_account` or `object=card` filter in the API request, and the API would return all source types for the customers, not just bank accounts or cards.
+
+  To clarify, this is a bug fix. We're listing it explicitly here because some users may have written custom code to work around the bug, which should no longer be needed.
