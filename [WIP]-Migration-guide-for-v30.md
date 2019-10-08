@@ -22,7 +22,7 @@ The following obsolete properties were removed:
 | `CustomerCreateOptions.AccountBalance` | `CustomerCreateOptions.Balance` |
 | `CustomerCreateOptions.TaxInfo` | `CustomerCreateOptions.TaxIdData` |
 | `CustomerUpdateOptions.AccountBalance` | `CustomerUpdateOptions.Balance` |
-| `CustomerUpdateOptions.TaxInfo` | `CustomerUpdateOptions.TaxIdData` |
+| `CustomerUpdateOptions.TaxInfo` | `TaxIdCreateOptions` |
 | `ExternalAccountUpdateOptions.ExternalAccountCard` | None (this parameter was never supported by the API) |
 | `Invoice.Billing` | `Invoice.CollectionMethod` |
 | `InvoiceCreateOptions.Billing` | `InvoiceCreateOptions.CollectionMethod` |
