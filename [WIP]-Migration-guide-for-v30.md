@@ -89,6 +89,8 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `ChargeListOptions.PaymentIntentId` | `ChargeListOptions.PaymentIntent` |
 | `Checkout.SessionCreateOptions.CustomerId ` | `Checkout.SessionCreateOptions.Customer` |
 | `Checkout.SessionSubscriptionDataItemOptions.PlanId ` | `Checkout.SessionSubscriptionDataItemOptions.Plan` |
+| `CreditCardOptions.IssuingCardId` | `CreditCardOptions.IssuingCard` |
+| `CreditCardOptions.MetaData` | `CreditCardOptions.Metadata` |
 | `CreditNoteCreateOptions.InvoiceId` | `CreditNoteCreateOptions.Invoice` |
 | `CreditNoteCreateOptions.RefundId` | `CreditNoteCreateOptions.Refund` |
 | `CreditNoteListOptions.CustomerId` | `CreditNoteListOptions.Customer` |
@@ -99,6 +101,7 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `CustomerInvoiceSettingsOptions.DefaultPaymentMethodId` | `CustomerInvoiceSettingsOptions.DefaultPaymentMethod` |
 | `DisputeEvidenceOptions.CancellationPolicyFileId` | `DisputeEvidenceOptions.CancellationPolicy` |
 | `DisputeEvidenceOptions.CustomerCommunicationFileId` | `DisputeEvidenceOptions.CustomerCommunication` |
+| `DisputeEvidenceOptions.CustomerPurchaseIPAddress` | `DisputeEvidenceOptions.CustomerPurchaseIP` |
 | `DisputeEvidenceOptions.CustomerSignatureFileId` | `DisputeEvidenceOptions.CustomerSignature` |
 | `DisputeEvidenceOptions.DuplicateChargeDocumentationFileId` | `DisputeEvidenceOptions.DuplicateChargeDocumentation` |
 | `DisputeEvidenceOptions.DuplicateChargeFileId` | `DisputeEvidenceOptions.DuplicateCharge` |
@@ -108,6 +111,7 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `DisputeEvidenceOptions.UncategorizedFileId` | `DisputeEvidenceOptions.Uncategorized` |
 | `EphemeralKeyCreateOptions.CustomerId` | `EphemeralKeyCreateOptions.Customer` |
 | `EphemeralKeyCreateOptions.IssuingCardId` | `EphemeralKeyCreateOptions.IssuingCard` |
+| `Evidence.CustomerPurchaseIPAddress` | `Evidence.CustomerPurchaseIP` |
 | `FileLinkCreateOptions.FileId` | `FileLinkCreateOptions.File` |
 | `FileLinkListOptions.FileId` | `FileLinkListOptions.File` |
 | `InvoiceItemCreateOptions.CustomerId` | `InvoiceItemCreateOptions.Customer` |
@@ -127,12 +131,6 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `InvoiceSubscriptionItemOptions.PlanId` | `InvoiceSubscriptionItemOptions.Plan` |
 | `InvoiceUpcomingInvoiceItemOption.InvoiceItemId` | `InvoiceUpcomingInvoiceItemOption.InvoiceItem` |
 | `InvoiceUpdateOptions.DefaultPaymentMethodId` | `InvoiceUpdateOptions.DefaultPaymentMethod` |
-| `UpcomingInvoiceListLineItemsOptions.CouponId` | `UpcomingInvoiceListLineItemsOptions.Coupon` |
-| `UpcomingInvoiceListLineItemsOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
-| `UpcomingInvoiceListLineItemsOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
-| `UpcomingInvoiceOptions.CouponId` | `UpcomingInvoiceListLineItemsOptions.Coupon` |
-| `UpcomingInvoiceOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
-| `UpcomingInvoiceOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
 | `Issuing.AuthorizationListOptions.CardholderId` | `Issuing.AuthorizationListOptions.Cardholder` |
 | `Issuing.AuthorizationListOptions.CardId` | `Issuing.AuthorizationListOptions.Card` |
 | `Issuing.CardListOptions.CardholderId` | `Issuing.CardListOptions.Cardholder` |
@@ -171,7 +169,7 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `SetupIntentListOptions.PaymentMethodId` | `SetupIntentListOptions.PaymentMethod` |
 | `SetupIntentUpdateOptions.CustomerId` | `SetupIntentUpdateOptions.Customer` |
 | `SetupIntentUpdateOptions.PaymentMethodId` | `SetupIntentUpdateOptions.PaymentMethod` |
-| `SourceSepaDebitCreateOptions.IdealSourceId` | `SourceSepaDebitCreateOptions.IdealSource` |
+| `SourceSepaDebitCreateOptions.IdealSourceId` | `SourceSepaDebitCreateOptions.Ideal` |
 | `SubscriptionItemCreateOptions.SubscriptionId` | `SubscriptionItemCreateOptions.Subscription` |
 | `SubscriptionItemCreateOptions.PlanId` | `SubscriptionItemCreateOptions.Plan` |
 | `SubscriptionItemListOptions.SubscriptionId` | `SubscriptionItemListOptions.Subscription` |
@@ -200,6 +198,11 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `ThreeDSecureCreateOptions.CustomerId` | `ThreeDSecureCreateOptions.Customer` |
 | `TokenCreateOptions.CustomerId` | `TokenCreateOptions.Customer` |
 | `TopupCreateOptions.SourceId` | `TopupCreateOptions.Source` |
-| `CreditCardOptions.IssuingCardId` | `CreditCardOptions.IssuingCard` |
+| `UpcomingInvoiceListLineItemsOptions.CouponId` | `UpcomingInvoiceListLineItemsOptions.Coupon` |
+| `UpcomingInvoiceListLineItemsOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
+| `UpcomingInvoiceListLineItemsOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
+| `UpcomingInvoiceOptions.CouponId` | `UpcomingInvoiceListLineItemsOptions.Coupon` |
+| `UpcomingInvoiceOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
+| `UpcomingInvoiceOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
 
 TODO: complete this
