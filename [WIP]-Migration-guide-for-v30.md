@@ -176,5 +176,30 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `SubscriptionItemCreateOptions.PlanId` | `SubscriptionItemCreateOptions.Plan` |
 | `SubscriptionItemListOptions.SubscriptionId` | `SubscriptionItemListOptions.Subscription` |
 | `SubscriptionItemUpdateOptions.PlanId` | `SubscriptionItemUpdateOptions.Plan` |
+| `SubscriptionScheduleCreateOptions.CustomerId` | `SubscriptionScheduleCreateOptions.Customer` |
+| `SubscriptionScheduleCreateOptions.DefaultPaymentMethodId` | `SubscriptionScheduleCreateOptions.DefaultPaymentMethod` |
+| `SubscriptionScheduleCreateOptions.DefaultSourceId` | `SubscriptionScheduleCreateOptions.DefaultSource` |
+| `SubscriptionScheduleCreateOptions.FromSubscriptionId` | `SubscriptionScheduleCreateOptions.FromSubscription` |
+| `SubscriptionScheduleListOptions.CustomerId` | `SubscriptionScheduleListOptions.Customer` |
+| `SubscriptionSchedulePhaseItemOptions.PlanId` | `SubscriptionSchedulePhaseItemOptions.Plan` |
+| `SubscriptionSchedulePhaseOptions.CouponId` | `SubscriptionSchedulePhaseOptions.Coupon` |
+| `SubscriptionScheduleUpdateOptions.DefaultPaymentMethodId` | `SubscriptionScheduleUpdateOptions.DefaultPaymentMethod` |
+| `SubscriptionScheduleUpdateOptions.DefaultSourceId` | `SubscriptionScheduleUpdateOptions.DefaultSource` |
+| `SubscriptionCreateOptions.CouponId ` | `SubscriptionCreateOptions.CouponId` |
+| `SubscriptionCreateOptions.CustomerId` | `SubscriptionCreateOptions.Customer` |
+| `SubscriptionCreateOptions.DefaultPaymentMethodId` | `SubscriptionCreateOptions.DefaultPaymentMethod` |
+| `SubscriptionCreateOptions.PlanId` | `SubscriptionCreateOptions.Plan` |
+| `SubscriptionItemOption.PlanId` | `SubscriptionItemOption.Plan` |
+| `SubscriptionItemUpdateOption.PlanId` | `SubscriptionItemUpdateOption.Plan` |
+| `SubscriptionListOptions.CustomerId` | `SubscriptionListOptions.Customer` |
+| `SubscriptionListOptions.PlanId` | `SubscriptionListOptions.Plan` |
+| `SubscriptionUpdateOptions.CouponId ` | `SubscriptionUpdateOptions.CouponId` |
+| `SubscriptionUpdateOptions.DefaultPaymentMethodId` | `SubscriptionUpdateOptions.DefaultPaymentMethod` |
+| `SubscriptionUpdateOptions.PlanId` | `SubscriptionUpdateOptions.Plan` |
+| `Terminal.ConnectionTokenCreateOptions.LocationId` | `Terminal.ConnectionTokenCreateOptions.Location` |
+| `ThreeDSecureCreateOptions.CustomerId` | `ThreeDSecureCreateOptions.Customer` |
+| `TokenCreateOptions.CustomerId` | `TokenCreateOptions.Customer` |
+| `TopupCreateOptions.SourceId` | `TopupCreateOptions.Source` |
+| `CreditCardOptions.IssuingCardId` | `CreditCardOptions.IssuingCard` |
 
 TODO: complete this
