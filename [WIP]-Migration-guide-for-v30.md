@@ -3,8 +3,8 @@ Version 30 of Stripe.net contains a number of changes. This guide will help you 
 #### Table of Contents  
 - [Breaking changes](#breaking-changes)  
    - [Removals](#removals)
-   - [Type changes](#type-changes)
    - [Name changes](#name-changes)
+   - [Type changes](#type-changes)
    - [Behavior changes](#behavior-changes)
 
 ## Breaking changes
@@ -53,20 +53,6 @@ The following obsolete properties were removed:
 | `Terminal.ReaderListOptions.OperatorAccount` | None (the API no longer supports this parameter) |
 | `Terminal.ReaderUpdateOptions.OperatorAccount` | None (the API no longer supports this parameter) |
 
-
-### Type changes
-
-| Property | Old type | New type |
-|---|---|---|
-| `SetupIntentPaymentMethodOptionsOptions.Card` | `PaymentIntentPaymentMethodOptionsCardOptions` | `SetupIntentPaymentMethodOptionsCardOptions` |
-
-Additionally, the following types were formerly declared as C# `enum`s and are now subclasses of a new `StringEnum` class:
-
-- `PlanTierUpTo`
-- `SubscriptionBillingCycleAnchor`
-- `SubscriptionTrialEnd`
-
-This should have no impact on your integration, as the possible values can still be access with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
 
 ### Name changes
 
@@ -168,6 +154,7 @@ The following properties have been renamed:
 | `SetupIntentUpdateOptions.CustomerId` | `SetupIntentUpdateOptions.Customer` |
 | `SetupIntentUpdateOptions.PaymentMethodId` | `SetupIntentUpdateOptions.PaymentMethod` |
 | `SourceSepaDebitCreateOptions.IdealSourceId` | `SourceSepaDebitCreateOptions.Ideal` |
+| `SourceThreeDSecureCreateOptions.CardId` | `SourceThreeDSecureCreateOptions.Card` |
 | `SubscriptionItemCreateOptions.SubscriptionId` | `SubscriptionItemCreateOptions.Subscription` |
 | `SubscriptionItemCreateOptions.PlanId` | `SubscriptionItemCreateOptions.Plan` |
 | `SubscriptionItemListOptions.SubscriptionId` | `SubscriptionItemListOptions.Subscription` |
@@ -203,6 +190,22 @@ The following properties have been renamed:
 | `UpcomingInvoiceOptions.CouponId` | `UpcomingInvoiceListLineItemsOptions.Coupon` |
 | `UpcomingInvoiceOptions.CustomerId` | `UpcomingInvoiceListLineItemsOptions.Customer` |
 | `UpcomingInvoiceOptions.SubscriptionId` | `UpcomingInvoiceListLineItemsOptions.Subscription` |
+
+We apologize for the inconvenience here -- the motivation behind renaming all those fields is to match the JSON names used in the API. We now have an internal test to ensure that going forward, new properties always match their JSON names.
+
+### Type changes
+
+| Property | Old type | New type |
+|---|---|---|
+| `SetupIntentPaymentMethodOptionsOptions.Card` | `PaymentIntentPaymentMethodOptionsCardOptions` | `SetupIntentPaymentMethodOptionsCardOptions` |
+
+Additionally, the following types were formerly declared as C# `enum`s and are now subclasses of a new `StringEnum` class:
+
+- `PlanTierUpTo`
+- `SubscriptionBillingCycleAnchor`
+- `SubscriptionTrialEnd`
+
+This should have no impact on your integration, as the possible values can still be access with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
 
 ### Behavior changes
 
