@@ -74,10 +74,12 @@ TODO
 
 ### Name changes
 
-The following properties have been renamed to lose the `Id` or `FileId` suffix:
+The following properties have been renamed:
 
 | Old name | New name |
 |---|---|
+| `AccountCompanyVerificationDocumentOptions.BackFileId` | `AccountCompanyVerificationDocumentOptions.Back` |
+| `AccountCompanyVerificationDocumentOptions.FrontFileId` | `AccountCompanyVerificationDocumentOptions.Front` |
 | `AccountSettingsBrandingOptions.IconFileId` | `AccountSettingsBrandingOptions.Icon` |
 | `AccountSettingsBrandingOptions.LogoFileId ` | `AccountSettingsBrandingOptions.Logo` |
 | `AccountLinkCreateOptions.AccountId ` | `AccountLinkCreateOptions.Account` |
@@ -181,6 +183,7 @@ The following properties have been renamed to lose the `Id` or `FileId` suffix:
 | `SubscriptionScheduleListOptions.CustomerId` | `SubscriptionScheduleListOptions.Customer` |
 | `SubscriptionSchedulePhaseItemOptions.PlanId` | `SubscriptionSchedulePhaseItemOptions.Plan` |
 | `SubscriptionSchedulePhaseOptions.CouponId` | `SubscriptionSchedulePhaseOptions.Coupon` |
+| `SubscriptionSchedulePhaseOptions.DefaultPaymentMethodId` | `SubscriptionSchedulePhaseOptions.DefaultPaymentMethod` |
 | `SubscriptionScheduleUpdateOptions.DefaultPaymentMethodId` | `SubscriptionScheduleUpdateOptions.DefaultPaymentMethod` |
 | `SubscriptionScheduleUpdateOptions.DefaultSourceId` | `SubscriptionScheduleUpdateOptions.DefaultSource` |
 | `SubscriptionCreateOptions.CouponId ` | `SubscriptionCreateOptions.CouponId` |
