@@ -13,7 +13,7 @@ Version 30 of Stripe.net contains a number of changes. This guide will help you 
 
 The following obsolete properties were removed:
 
-| Removed property/method | Replacement |
+| Removed property| Replacement |
 |---|---|
 | `ChargeCreateOptions.ApplicationFee ` | `ChargeCreateOptions.ApplicationFeeAmount` |
 | `Customer.AccountBalance` | `Customer.Balance` |
