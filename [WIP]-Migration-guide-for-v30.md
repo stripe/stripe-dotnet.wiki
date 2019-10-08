@@ -200,13 +200,13 @@ We apologize for the inconvenience here -- the motivation behind renaming all th
 |---|---|---|
 | `SetupIntentPaymentMethodOptionsOptions.Card` | `PaymentIntentPaymentMethodOptionsCardOptions` | `SetupIntentPaymentMethodOptionsCardOptions` |
 
-Additionally, the following types were formerly declared as C# `enum`s and are now subclasses of a new `StringEnum` class:
+Additionally, the following types were formerly declared as C# `enum`s and are now subclasses of the new `StringEnum` class:
 
 - `PlanTierUpTo`
 - `SubscriptionBillingCycleAnchor`
 - `SubscriptionTrialEnd`
 
-This should have no impact on your integration, as the possible values can still be access with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
+This should have no impact on your integration as the possible enum values can still be accessed with the same syntax (e.g. `SubscriptionTrialEnd.Now`).
 
 ### Behavior changes
 
