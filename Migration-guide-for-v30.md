@@ -190,7 +190,7 @@ The following properties have been renamed:
 | `SubscriptionSchedulePhaseOptions.DefaultPaymentMethodId` | `SubscriptionSchedulePhaseOptions.DefaultPaymentMethod` |
 | `SubscriptionScheduleUpdateOptions.DefaultPaymentMethodId` | `SubscriptionScheduleUpdateOptions.DefaultPaymentMethod` |
 | `SubscriptionScheduleUpdateOptions.DefaultSourceId` | `SubscriptionScheduleUpdateOptions.DefaultSource` |
-| `SubscriptionCreateOptions.CouponId ` | `SubscriptionCreateOptions.CouponId` |
+| `SubscriptionCreateOptions.CouponId ` | `SubscriptionCreateOptions.Coupon` |
 | `SubscriptionCreateOptions.CustomerId` | `SubscriptionCreateOptions.Customer` |
 | `SubscriptionCreateOptions.DefaultPaymentMethodId` | `SubscriptionCreateOptions.DefaultPaymentMethod` |
 | `SubscriptionCreateOptions.PlanId` | `SubscriptionCreateOptions.Plan` |
@@ -198,7 +198,7 @@ The following properties have been renamed:
 | `SubscriptionItemUpdateOption.PlanId` | `SubscriptionItemUpdateOption.Plan` |
 | `SubscriptionListOptions.CustomerId` | `SubscriptionListOptions.Customer` |
 | `SubscriptionListOptions.PlanId` | `SubscriptionListOptions.Plan` |
-| `SubscriptionUpdateOptions.CouponId ` | `SubscriptionUpdateOptions.CouponId` |
+| `SubscriptionUpdateOptions.CouponId ` | `SubscriptionUpdateOptions.Coupon` |
 | `SubscriptionUpdateOptions.DefaultPaymentMethodId` | `SubscriptionUpdateOptions.DefaultPaymentMethod` |
 | `SubscriptionUpdateOptions.PlanId` | `SubscriptionUpdateOptions.Plan` |
 | `Terminal.ConnectionTokenCreateOptions.LocationId` | `Terminal.ConnectionTokenCreateOptions.Location` |
