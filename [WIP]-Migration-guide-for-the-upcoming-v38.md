@@ -1,0 +1,84 @@
+**_**This document is a WIP version of the upcoming migration guide for v38 that will ship soon.**_**
+
+
+Version 38 of Stripe.net contains a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v38.
+
+#### Table of Contents  
+- [Breaking changes](#breaking-changes)  
+   - [Behavior changes](#behavior-changes)
+   - [Removals](#removals)
+   - [Name changes](#name-changes)
+   - [Type changes](#type-changes)
+
+## Breaking changes
+
+### Behavior changes
+
+We have dropped support for .NET Framework 4.5 and now require .NET Framework 4.6.1 at a minimum. We have also bumped the required Newtonsoft.Json version for netstandard2.0 target to 11.0.1, which is the minimum version with an explicit netstandard2.0 target (with no dependencies). We kept the required Newtonsoft.Json version for net461 target to the current one (9.0.1).
+
+We changed the default number of network retries to 2 <TODO: link to new readme section>
+
+We moved all our DateTime properties to use `UnixDateTimeConverter`.
+
+
+### Removals
+
+The following obsolete properties or parameters were removed:
+
+| Removed property| Replacement |
+|---|---|
+| `InvoiceListOptions.Paid` | `InvoiceListOptions.Status` |
+| `SourceMandateAcceptanceOptions.NotificationMethod` | `SourceMandateOptions.cs.NotificationMethod` |
+| `TaxPercent` | `DefaultTaxRates` (consistent across all Billing APIs)|
+| `ChargeCaptureOptions.Destination` | `ChargeCaptureOptions.TransferData` |
+| `Events.BitcoinReceiverCreated` | Removed multiple years ago |
+| `Events.BitcoinReceiverFilled ` | Removed multiple years ago |
+| `Events.BitcoinReceiverUpdated ` | Removed multiple years ago |
+| `Events.BitcoinReceiverTransactionUpdated ` | Removed multiple years ago |
+| `LineItem.PriceId` | `LineItem.Price.Id` (resource auto-expanded) |
+| `LineItemTax.RateId` | `LineItemTax.Rate.Id` (resource auto-expanded) |
+
+We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
+
+
+### Name changes
+
+We have split many classes that were "shared" between APIs and duplicated them to match a coherent naming scheme. We apologize for the inconvenience here -- the motivation behind splitting all those classes is to ensure that names are consistent moving forward and can be predictable. The library is now automatically generated based on our openapi spec and we will be able to avoid renames like this in the future.
+
+
+| Old name | New name |
+|---|---|
+| `PersonCreateOptions.SSNLast4 ` | `PersonCreateOptions.SsnLast4` |
+| `PersonUpdateOptions.SSNLast4 ` | `PersonUpdateOptions.SsnLast4` |
+| `TokenPersonOptions.SSNLast4 ` | `TokenPersonOptions.SsnLast4` |
+| `PlanProductCreateOptions` | `PlanProductOptions` |
+
+Additionally, multiple classes were moved to the right namespace:
+
+| Class name | New namespace |
+|---|---|
+| `CardholderCompany` | `stripe.Issuing` |
+| `CardholderIndividual` | `stripe.Issuing` |
+| `CardholderIndividualDob` | `stripe.Issuing` |
+| `CardholderIndividualVerification` | `stripe.Issuing` |
+| `CardholderIndividualVerificationDocument` | `stripe.Issuing` |
+| `CardholderRequirements` | `stripe.Issuing` |
+| `CardholderSpendingControls` | `stripe.Issuing` |
+| `CardholderSpendingControlsSpendingLimit` | `stripe.Issuing` |
+| `SessionLineItemPriceDataOptions` | `stripe.Checkout` |
+| `SessionLineItemPriceDataRecurringOptions` | `stripe.Checkout` |
+
+We've also renamed the arguments for all services functions to `id` or `parentId` to be consistent across the library.
+
+### Type changes
+
+| Property | Old type | New type |
+|---|---|---|
+| `xxxx` | `xxxxx` | `xxxx` |
+
+We also fixed multiple properties to be marked as nullable or non-nullable as expected by our API.
+We've also made all options on methods from services be nullable by default.
+
+### Behavior changes
+
+We changed the default number of network retries to 2 <TODO: link to new readme section>
