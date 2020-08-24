@@ -40,6 +40,8 @@ The following obsolete properties or parameters were removed:
 | `SourceType.Bitcoin ` | Removed multiple years ago |
 | `LineItem.PriceId` | `LineItem.Price.Id` (resource auto-expanded) |
 | `LineItemTax.RateId` | `LineItemTax.Rate.Id` (resource auto-expanded) |
+| `Invoice.TaxPercent` | `Invoice.DefaultTaxRates` |
+
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
 
@@ -51,6 +53,7 @@ We have split many classes that were "shared" between APIs and duplicated them t
 
 | Old name | New name |
 |---|---|
+| `Charge.BillingDetails` | `Charge.ChargeBillingDetails` |
 | `PersonCreateOptions.SSNLast4 ` | `PersonCreateOptions.SsnLast4` |
 | `PersonUpdateOptions.SSNLast4 ` | `PersonUpdateOptions.SsnLast4` |
 | `TokenPersonOptions.SSNLast4 ` | `TokenPersonOptions.SsnLast4` |
@@ -77,7 +80,13 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 
 | Property | Old type | New type |
 |---|---|---|
-| `xxxx` | `xxxxx` | `xxxx` |
+| `CustomerInvoiceSettings.CustomFields` | `List<InvoiceCustomField>` | `List< CustomerInvoiceSettingsCustomField>` |
+| `InvoiceItem.Period` | `Period` | `InvoiceItemPeriod` |
+| `InvoiceLineItem.Period` | `List<Period>` | `List<InvoiceLineItemPeriod>` |
+| `InvoiceLineItem.TaxAmounts` | `List<InvoiceTaxAmount>` | `List<InvoiceLineItemTaxAmount>` |
+| `InvoiceLineItem.DiscountAmounts` | `List<CreditNoteLineItemDiscountAmount>` | `List<InvoiceLineItemDiscountAmount>` |
+
+
 
 We also fixed multiple properties to be marked as nullable or non-nullable as expected by our API.
 We've also made all options on methods from services be nullable by default.
