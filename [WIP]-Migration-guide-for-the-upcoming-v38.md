@@ -18,7 +18,9 @@ We have dropped support for .NET Framework 4.5 and now require .NET Framework 4.
 
 We changed the default number of network retries to 2 <TODO: link to new readme section>
 
-We moved all our DateTime properties to use `UnixDateTimeConverter`.
+We updated all our DateTime properties to use `UnixDateTimeConverter` rather than `DateTimeConverter`. 
+
+We set the default value for non-nullable `DateTime` properties on Entities to `Stripe.Infrastructure.DateTimeUtils.UnixEpoch` (Jan 1, 1970).
 
 
 ### Removals
@@ -35,6 +37,7 @@ The following obsolete properties or parameters were removed:
 | `Events.BitcoinReceiverFilled ` | Removed multiple years ago |
 | `Events.BitcoinReceiverUpdated ` | Removed multiple years ago |
 | `Events.BitcoinReceiverTransactionUpdated ` | Removed multiple years ago |
+| `SourceType.Bitcoin ` | Removed multiple years ago |
 | `LineItem.PriceId` | `LineItem.Price.Id` (resource auto-expanded) |
 | `LineItemTax.RateId` | `LineItemTax.Rate.Id` (resource auto-expanded) |
 
