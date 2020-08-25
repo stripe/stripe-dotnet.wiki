@@ -41,6 +41,8 @@ The following obsolete properties or parameters were removed:
 | `LineItem.PriceId` | `LineItem.Price.Id` (resource auto-expanded) |
 | `LineItemTax.RateId` | `LineItemTax.Rate.Id` (resource auto-expanded) |
 | `Invoice.TaxPercent` | `Invoice.DefaultTaxRates` |
+| `SubscriptionSchedulePhase.TaxPercent` | `SubscriptionSchedulePhase.DefaultTaxRates` |
+| `Subscription.TaxPercent` | `Subscription.DefaultTaxRates` |
 
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
@@ -85,12 +87,23 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `InvoiceLineItem.Period` | `List<Period>` | `List<InvoiceLineItemPeriod>` |
 | `InvoiceLineItem.TaxAmounts` | `List<InvoiceTaxAmount>` | `List<InvoiceLineItemTaxAmount>` |
 | `InvoiceLineItem.DiscountAmounts` | `List<CreditNoteLineItemDiscountAmount>` | `List<InvoiceLineItemDiscountAmount>` |
+| `PaymentMethod.BillingDetails` | `BillingDetails` | `PaymentMethodBillingDetails` | 
+| `PersonRequirements.Errors` | `List<AccountRequirementsError>` | `List<PersonRequirementsError>` |
+| `PersonVerification.AdditionalDocument` | `PersonVerificationDocument` | `PersonVerificationAdditionalDocument` |
+| `Product.PackageDimensions` | `PackageDimensions` | `ProductPackageDimensions` |
+| `Sku.PackageDimensions` | `PackageDimensions` | `SkuPackageDimensions` |
+| `SourceRedirect.FailureReason` | `RedirectFailureReason?` | `string` |
+| `SubscriptionScheduleDefaultSettings.BillingThresholds` | `SubscriptionBillingThresholds` | `SubscriptionScheduleDefaultSettingsBillingThresholds` |
+| `SubscriptionScheduleDefaultSettings.InvoiceSettings` | `SubscriptionScheduleInvoiceSettings` | `SubscriptionScheduleDefaultSettingsInvoiceSettings` |
+| `SubscriptionScheduleDefaultSettings.TransferData` | `SubscriptionTransferData` | `SubscriptionScheduleDefaultSettingsTransferData` |
+| `SubscriptionSchedulePhase.BillingThresholds` | `SubscriptionBillingThresholds` | `SubscriptionSchedulePhaseBillingThresholds` |
+| `SubscriptionSchedulePhase.InvoiceSettings` | `SubscriptionScheduleInvoiceSettings` | `SubscriptionSchedulePhaseInvoiceSettings` |
+| `SubscriptionSchedulePhase.TransferData` | `SubscriptionTransferData` | `SubscriptionSchedulePhaseTransferData` |
+| `` | `` | `` |
 
 
 
 We also fixed multiple properties to be marked as nullable or non-nullable as expected by our API.
+
 We've also made all options on methods from services be nullable by default.
 
-### Behavior changes
-
-We changed the default number of network retries to 2 <TODO: link to new readme section>
