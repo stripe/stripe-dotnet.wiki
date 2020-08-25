@@ -43,6 +43,9 @@ The following obsolete properties or parameters were removed:
 | `Invoice.TaxPercent` | `Invoice.DefaultTaxRates` |
 | `SubscriptionSchedulePhase.TaxPercent` | `SubscriptionSchedulePhase.DefaultTaxRates` |
 | `Subscription.TaxPercent` | `Subscription.DefaultTaxRates` |
+| `ChargeCaptureOptions.Destination` | `ChargeCaptureOptions.TransferData` |
+| `CustomerCreateOptions.TaxPercent` | No longer applied at the Customer level |
+| `DisputeEvidenceOptions.Metadata` | Incorrectly added |
 
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
@@ -55,11 +58,14 @@ We have split many classes that were "shared" between APIs and duplicated them t
 
 | Old name | New name |
 |---|---|
-| `Charge.BillingDetails` | `Charge.ChargeBillingDetails` |
 | `PersonCreateOptions.SSNLast4 ` | `PersonCreateOptions.SsnLast4` |
 | `PersonUpdateOptions.SSNLast4 ` | `PersonUpdateOptions.SsnLast4` |
 | `TokenPersonOptions.SSNLast4 ` | `TokenPersonOptions.SsnLast4` |
 | `PlanProductCreateOptions` | `PlanProductOptions` |
+| `PersonCreateOptions` and `PersonUpdateOptions` | merged to `AccountIndividualOptions ` |
+| `ChargeDestinationCreateOptions` | `ChargeDestinationOptions` |
+| `` | `FileFileLinkDataOptions` |
+
 
 Additionally, multiple classes were moved to the right namespace:
 
@@ -74,6 +80,7 @@ Additionally, multiple classes were moved to the right namespace:
 | `CardholderSpendingControls` | `stripe.Issuing` |
 | `CardholderSpendingControlsSpendingLimit` | `stripe.Issuing` |
 | `SessionLineItemPriceDataOptions` | `stripe.Checkout` |
+| `SessionLineItemPriceDataProductDataOptions` | `stripe.Checkout` |
 | `SessionLineItemPriceDataRecurringOptions` | `stripe.Checkout` |
 
 We've also renamed the arguments for all services functions to `id` or `parentId` to be consistent across the library.
@@ -100,7 +107,25 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `SubscriptionSchedulePhase.InvoiceSettings` | `SubscriptionScheduleInvoiceSettings` | `SubscriptionSchedulePhaseInvoiceSettings` |
 | `SubscriptionSchedulePhase.TransferData` | `SubscriptionTransferData` | `SubscriptionSchedulePhaseTransferData` |
 | `UsageRecordSummary.Period` | `Period` | `UsageRecordSummaryPeriod` |
-
+| `AccountCreateOptions.Individual` | `PersonCreateOptions` | `AccountIndividualOptions` | 
+| `AccountUpdateOptions.Individual` | `PersonUpdateOptions` | `AccountIndividualOptions` | 
+| `AccountSettingsCardPaymentsOptions.DeclineOn` | `AccountSettingsDeclineOnOptions` | `AccountSettingsCardPaymentsDeclineOnOptions` |
+| `ChargeCreateOptions.Destination` | `ChargeDestinationCreateOptions` | `ChargeDestinationOptions` |
+| `SessionPaymentIntentDataOptions.TransferData` | `SessionPaymentIntentTransferDataOptions` | `SessionPaymentIntentDataTransferDataOptions` |
+| `CustomerInvoiceSettingsOptions.CustomFields` | `List<InvoiceCustomFieldOptions>` | `List<CustomerInvoiceSettingsCustomFieldOptions>` |
+| `FileCreateOptions.FileLinkData` | `FileLinkDataOptions` | `FileFileLinkDataOptions` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
+| `` | `` | `` |
 
 
 
@@ -108,3 +133,4 @@ We also fixed multiple properties to be marked as nullable or non-nullable as ex
 
 We've also made all options on methods from services be nullable by default.
 
+In some cases, API service methods that did not support arguments did not include an Options parameter in their declaration. Now, even if a method receives no arguments (e.g. `DisputeService.Close`), the service method will still receive an optional instance of the appropriate options class (e.g. `DisputeCloseOptions`)
