@@ -50,6 +50,8 @@ The following obsolete properties or parameters were removed:
 | `InvoiceUpdateOptions.TaxPercent` | `InvoiceUpdateOptions.DefaultTaxRates` |
 | `InvoiceListOptions.Paid` | `InvoiceListOptions.Status` |
 | `CardSpendingControlsOptions.SpendingLimitsCurrency` | Incorrectly added |
+| `SetupIntentUpdateOptions.Usage` | Incorrectly added |
+| `AccountSettingsOptions.Dashboard` | Incorrectly added |
 
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
@@ -80,6 +82,9 @@ We have split many classes that were "shared" between APIs and duplicated them t
 | `PaymentMethodInteracPresentCreateOptions` | `PaymentMethodInteracPresentOptions` |
 | `PaymentMethodP24CreateOptions` | `PaymentMethodP24Options` |
 | `PaymentMethodSepaDebitCreateOptions` | `PaymentMethodDataSepaDebitOptions` |
+| `CreditCardOptions` | `SourceCardOptions` |
+| `` | `` |
+| `` | `` |
 | `` | `` |
 | `` | `` |
 
@@ -139,9 +144,13 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `PaymentMethodUpdateOptions.BillingDetails` | `BillingDetailsOptions` | `PaymentMethodBillingDetailsOptions` |
 | `PersonVerificationOptions.AdditionalDocument` | `PersonVerificationDocumentOptions` | `PersonVerificationAdditionalDocumentOptions` |
 | `PlanCreateOptions.Product` | `AnyOf<string, PlanProductCreateOptions>` | `AnyOf<string, PlanProductOptions>` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
+| `ProductCreateOptions.PackageDimensions` | `PackageDimensionOptions` | `ProductPackageDimensionsOptions` |
+| `ProductUpdateOptions.PackageDimensions` | `PackageDimensionOptions` | `ProductPackageDimensionsOptions` |
+| `SkuCreateOptions.Inventory` | `InventoryOptions` | `SkuInventoryOptions` |
+| `SkuCreateOptions.PackageDimensions` | `PackageDimensionOptions` | `SkuPackageDimensionsOptions` |
+| `SkuUpdateOptions.Inventory` | `InventoryOptions` | `SkuInventoryOptions` |
+| `SkuUpdateOptions.PackageDimensions` | `PackageDimensionOptions` | `SkuPackageDimensionsOptions` |
+| `SourceCreateOptions.Card` | `AnyOf<string, CreditCardOptions>` | `AnyOf<string, SourceCardOptions>` |
 | `` | `` | `` |
 | `` | `` | `` |
 | `` | `` | `` |
