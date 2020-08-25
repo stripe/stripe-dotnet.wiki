@@ -52,7 +52,12 @@ The following obsolete properties or parameters were removed:
 | `CardSpendingControlsOptions.SpendingLimitsCurrency` | Incorrectly added |
 | `SetupIntentUpdateOptions.Usage` | Incorrectly added |
 | `AccountSettingsOptions.Dashboard` | Incorrectly added |
-
+| `SubscriptionScheduleCreateOptions.InvoiceSettings` | `SubscriptionScheduleDefaultSettingsOptions.InvoiceSettings` |
+| `SubscriptionScheduleUpdateOptions.InvoiceSettings` | `SubscriptionScheduleDefaultSettingsOptions.InvoiceSettings` |
+| `SubscriptionSchedulePhaseOptions.TaxPercent` | `SubscriptionSchedulePhaseOptions.DefaultTaxRates` |
+| `SubscriptionCreateOptions.TaxPercent` | `SubscriptionCreateOptions.DefaultTaxRates` |
+| `SubscriptionUpdateOptions.TaxPercent` | `SubscriptionUpdateOptions.DefaultTaxRates` |
+| `SourceMandateAcceptanceOptions.NotificationMethod` | `SourceMandateOptions.NotificationMethod` |
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
 
@@ -82,9 +87,9 @@ We have split many classes that were "shared" between APIs and duplicated them t
 | `PaymentMethodInteracPresentCreateOptions` | `PaymentMethodInteracPresentOptions` |
 | `PaymentMethodP24CreateOptions` | `PaymentMethodP24Options` |
 | `PaymentMethodSepaDebitCreateOptions` | `PaymentMethodDataSepaDebitOptions` |
-| `CreditCardOptions` | `SourceCardOptions` |
-| `` | `` |
-| `` | `` |
+| `SourceCardUpdateOptions` | `SourceCardOptions` |
+| `BankAccountOptions` | `TokenBankAccountOptions` |
+| `CreditCardOptions` | `TokenCardOptions` |
 | `` | `` |
 | `` | `` |
 
@@ -151,11 +156,20 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `SkuUpdateOptions.Inventory` | `InventoryOptions` | `SkuInventoryOptions` |
 | `SkuUpdateOptions.PackageDimensions` | `PackageDimensionOptions` | `SkuPackageDimensionsOptions` |
 | `SourceCreateOptions.Card` | `AnyOf<string, CreditCardOptions>` | `AnyOf<string, SourceCardOptions>` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
-
+| `CreditCardOptions.Metadata` | `object` | `Dictionary<string, string>` |
+| `SubscriptionScheduleDefaultSettingsOptions.BillingThresholds` | `SubscriptionBillingThresholdsOptions` | `SubscriptionScheduleDefaultSettingsBillingThresholdsOptions` |
+| `SubscriptionScheduleDefaultSettingsOptions.InvoiceSettings` | `SubscriptionScheduleInvoiceSettingsOptions` | `SubscriptionScheduleDefaultSettingsInvoiceSettingsOptions` |
+| `SubscriptionScheduleDefaultSettingsOptions.TransferData` | `SubscriptionTransferDataOptions` | `SubscriptionScheduleDefaultSettingsTransferDataOptions` |
+| `SubscriptionSchedulePhaseOptions.AddInvoiceItems` | `List<SubscriptionAddInvoiceItemOptions>` | `List<SubscriptionSchedulePhaseAddInvoiceItemOptions>` |
+| `SubscriptionSchedulePhaseOptions.BillingThresholds` | `SubscriptionBillingThresholdsOptions` | `SubscriptionSchedulePhaseBillingThresholdsOptions` |
+| `SubscriptionSchedulePhaseOptions.InvoiceSettings` | `SubscriptionScheduleInvoiceSettingsOptions` | `SubscriptionSchedulePhaseInvoiceSettingsOptions` |
+| `TokenCreateOptions.BankAccount` | `AnyOf<string, BankAccountOptions>` | `AnyOf<string, TokenBankAccountOptions>` |
+| `TokenCreateOptions.Card` | `AnyOf<string, CreditCardOptions>` | `AnyOf<string, TokenCardOptions>` |
+| `TokenAccountOptions.Individual` | `TokenPersonOptions` | `TokenAccountIndividualOptions` |
+| `TokenPersonVerificationOptions.AdditionalDocument` | `TokenPersonVerificationDocumentOptions` | `TokenPersonVerificationAdditionalDocumentOptions` |
+| `SubscriptionAddInvoiceItemOptions.PriceData` | `InvoiceItemPriceDataOptions` | `SubscriptionAddInvoiceItemPriceDataOptions` |
+| `TokenAccountOptions.Individual` | `TokenPersonOptions` | `TokenAccountIndividualOptions` |
+| `SourceUpdateOptions.Card` | `SourceCardUpdateOptions` | `SourceCardOptions` |
 
 
 We also fixed multiple properties to be marked as nullable or non-nullable as expected by our API.
