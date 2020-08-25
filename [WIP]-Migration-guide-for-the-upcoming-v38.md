@@ -46,6 +46,10 @@ The following obsolete properties or parameters were removed:
 | `ChargeCaptureOptions.Destination` | `ChargeCaptureOptions.TransferData` |
 | `CustomerCreateOptions.TaxPercent` | No longer applied at the Customer level |
 | `DisputeEvidenceOptions.Metadata` | Incorrectly added |
+| `InvoiceCreateOptions.TaxPercent` | `InvoiceCreateOptions.DefaultTaxRates` |
+| `InvoiceUpdateOptions.TaxPercent` | `InvoiceUpdateOptions.DefaultTaxRates` |
+| `InvoiceListOptions.Paid` | `InvoiceListOptions.Status` |
+| `CardSpendingControlsOptions.SpendingLimitsCurrency` | Incorrectly added |
 
 
 We've also removed support for the `Recipient` and `ThreeDSecure` resources and services from the library as those APIs have been deprecated for multiple years already. We also removed support for `Source` of type `Bitcoin` for similar reasons.
@@ -64,7 +68,21 @@ We have split many classes that were "shared" between APIs and duplicated them t
 | `PlanProductCreateOptions` | `PlanProductOptions` |
 | `PersonCreateOptions` and `PersonUpdateOptions` | merged to `AccountIndividualOptions ` |
 | `ChargeDestinationCreateOptions` | `ChargeDestinationOptions` |
-| `` | `FileFileLinkDataOptions` |
+| `FileLinkDataOptions` | `FileFileLinkDataOptions` |
+| `PaymentMethodCardCreateOptions` and `PaymentMethodCardUpdateOptions` | merged to `PaymentMethodCardOptions` |
+| `PaymentMethodAuBecsDebitCreateOptions` | `PaymentMethodDataAuBecsDebitOptions` |
+| `PaymentMethodBacsDebitCreateOptions` | `PaymentMethodBacsDebitOptions` |
+| `PaymentMethodBancontactCreateOptions` | `PaymentMethodBancontactOptions` |
+| `PaymentMethodEpsCreateOptions` | `PaymentMethodEpsOptions` |
+| `PaymentMethodFpxCreateOptions` | `PaymentMethodDataFpxOptions` |
+| `PaymentMethodGiropayCreateOptions` | `PaymentMethodGiropayOptions` |
+| `PaymentMethodIdealCreateOptions` | `PaymentMethodDataIdealOptions` |
+| `PaymentMethodInteracPresentCreateOptions` | `PaymentMethodInteracPresentOptions` |
+| `PaymentMethodP24CreateOptions` | `PaymentMethodP24Options` |
+| `PaymentMethodSepaDebitCreateOptions` | `PaymentMethodDataSepaDebitOptions` |
+| `` | `` |
+| `` | `` |
+
 
 
 Additionally, multiple classes were moved to the right namespace:
@@ -114,11 +132,13 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `SessionPaymentIntentDataOptions.TransferData` | `SessionPaymentIntentTransferDataOptions` | `SessionPaymentIntentDataTransferDataOptions` |
 | `CustomerInvoiceSettingsOptions.CustomFields` | `List<InvoiceCustomFieldOptions>` | `List<CustomerInvoiceSettingsCustomFieldOptions>` |
 | `FileCreateOptions.FileLinkData` | `FileLinkDataOptions` | `FileFileLinkDataOptions` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
-| `` | `` | `` |
+| `InvoiceSubscriptionItemOptions.BillingThresholds` | `SubscriptionItemBillingThresholdsOptions` | `InvoiceSubscriptionItemBillingThresholdsOptions` |
+| `InvoiceSubscriptionItemOptions.PriceData` | `SubscriptionItemPriceDataOptions` | `InvoiceSubscriptionItemPriceDataOptions` |
+| `PaymentIntentPaymentMethodDataOptions.BillingDetails` | `BillingDetailsOptions` | `PaymentIntentPaymentMethodDataBillingDetailsOptions` |
+| `PaymentMethodCreateOptions.BillingDetails` | `BillingDetailsOptions` | `PaymentMethodBillingDetailsOptions` |
+| `PaymentMethodUpdateOptions.BillingDetails` | `BillingDetailsOptions` | `PaymentMethodBillingDetailsOptions` |
+| `PersonVerificationOptions.AdditionalDocument` | `PersonVerificationDocumentOptions` | `PersonVerificationAdditionalDocumentOptions` |
+| `PlanCreateOptions.Product` | `AnyOf<string, PlanProductCreateOptions>` | `AnyOf<string, PlanProductOptions>` |
 | `` | `` | `` |
 | `` | `` | `` |
 | `` | `` | `` |
