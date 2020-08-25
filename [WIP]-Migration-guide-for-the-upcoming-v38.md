@@ -99,7 +99,8 @@ We've also renamed the arguments for all services functions to `id` or `parentId
 | `SubscriptionSchedulePhase.BillingThresholds` | `SubscriptionBillingThresholds` | `SubscriptionSchedulePhaseBillingThresholds` |
 | `SubscriptionSchedulePhase.InvoiceSettings` | `SubscriptionScheduleInvoiceSettings` | `SubscriptionSchedulePhaseInvoiceSettings` |
 | `SubscriptionSchedulePhase.TransferData` | `SubscriptionTransferData` | `SubscriptionSchedulePhaseTransferData` |
-| `` | `` | `` |
+| `UsageRecordSummary.Period` | `Period` | `UsageRecordSummaryPeriod` |
+
 
 
 
