@@ -1,6 +1,3 @@
-**_**This document is a WIP version of the upcoming migration guide for v38 that will ship soon.**_**
-
-
 Version 38 of Stripe.net contains a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v38.
 
 #### Table of Contents  
