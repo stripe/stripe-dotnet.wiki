@@ -1,4 +1,4 @@
-Version 38 of Stripe.net contains a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v38.
+Versions 38 and 39 of Stripe.net contain a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v39.
 
 #### Table of Contents  
 - [Breaking changes](#breaking-changes)  
