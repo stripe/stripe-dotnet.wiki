@@ -13,7 +13,7 @@ Versions 38 and 39 of Stripe.net contain a number of changes. This guide will he
 
 We have dropped support for .NET Framework 4.5 and now require .NET Framework 4.6.1 at a minimum. We have also bumped the required Newtonsoft.Json version for netstandard2.0 target to 11.0.1, which is the minimum version with an explicit netstandard2.0 target (with no dependencies). We kept the required Newtonsoft.Json version for net461 target to the current one (9.0.1).
 
-We changed the default number of network retries to 2 <TODO: link to new readme section>
+We changed the default number of network retries to 2: https://github.com/stripe/stripe-dotnet#automatic-retries
 
 We updated all our DateTime properties to use `UnixDateTimeConverter` rather than `DateTimeConverter`. 
 
