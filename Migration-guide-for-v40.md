@@ -1,15 +1,10 @@
-# Changelog
+# Changes in v40.0.0 - 2022-08-01
 
-## 40.0.0 - 2022-08-01
-
-Major version release for API version 2022-08-01. Default API version changed to "2022-08-01".
-
-Breaking changes that arose during code generation of the library that we postponed for the next major version. For changes to the SDK, read more detailed description at https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v73. For changes to the Stripe products, read more at https://stripe.com/docs/upgrades#2022-08-01.
+Default API version changed to "2022-08-01".
 
 "⚠️" symbol highlights breaking changes.
 
-
-### Added
+## Added
 * Add `RefundAccountHolderName`, `RefundAccountHolderType`, and `RefundRoutingNumber` properties to `SourceAchCreditTransfer` entity.
 * Add `DataString`, `NativeUrl`, and `StatementDescriptor` properties to `SourceAlipay` entity.
 * Add `Description`, `Iin`, and `Issuer` properties to `SourceCard` and `SourceCardPresent` entities.
@@ -18,7 +13,7 @@ Breaking changes that arose during code generation of the library that we postpo
 * Add `RefundAccountHolderAddressCity`, `RefundAccountHolderAddressCountry`, `RefundAccountHolderAddressLine1`, `RefundAccountHolderAddressLine2`, `RefundAccountHolderAddressPostalCode`, `RefundAccountHolderAddressState`, `RefundAccountHolderName` and `RefundIban` properties to `SourceMultibanco` and `SourceSepaCreditTransfer` entities.
 * Add `Name` property to `SourceThreeDSecure` entity.
 
-### ⚠️ Changed
+## ⚠️ Changed
 * Rename `BalanceDetails` to `BalanceIssuing`. Rename type of `Balance.Issuing` property.
 * Change `Application` property in `BillingPortal.Configuration` entity to be expandable.
 * Change `Delinquent` property in `Customer` entity to be nullable.
@@ -31,7 +26,7 @@ Breaking changes that arose during code generation of the library that we postpo
 * Change type of `StartDate` property in `SubscriptionSchedulePhaseOptions` to union of date and string. This supports `"now"` as a valid value.
 * Change type of `Timestamp` property in `UsageRecordCreateOptions` to union of date and string. This supports `"now"` as a valid value.
 
-### ⚠️ Removed
+## ⚠️ Removed
 * Remove `CustomerPaymentSettingsOptions`, `CustomerPaymentSettingsPaymentMethodOptionsBancontactOptions`, `CustomerPaymentSettingsPaymentMethodOptionsCardOptions`, and `CustomerPaymentSettingsPaymentMethodOptionsOptions`.
 * Remove `IncorporationArticle`,  `IncorporationDocument`, `PaymentProviderTransfer`, and `ProductFeed` from `FilePurpose` constants. The values are no longer in use.
 * Remove `DefaultSourceType` property from `Customer` entity. The field was undocumented and unsupported.
