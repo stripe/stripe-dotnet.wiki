@@ -4,7 +4,7 @@ Breaking changes that arose during code generation of the library that we postpo
 
 "⚠️" symbol highlights breaking changes.
 
-⚠️ Removed
+## ⚠️ Removed
 - Removed deprecated `Sku` resource ([#2587](https://github.com/stripe/stripe-dotnet/pull/2588))
 - Removed `LineItem.Product` property that was released by mistake. ([#2587](https://github.com/stripe/stripe-dotnet/pull/2587))
 - Removed deprecated `SessionSubscriptionDataOptions.Items` property. ([#2587](https://github.com/stripe/stripe-dotnet/pull/2587))
@@ -14,5 +14,5 @@ Breaking changes that arose during code generation of the library that we postpo
 - Removed unused `SessionDisplayItemCustom` class. ([#2588](https://github.com/stripe/stripe-dotnet/pull/2588))
 - Remove support for `TosShownAndAccepted` on `CheckoutSessionPaymentMethodOptionsPaynowOptions`. The property was mistakenly released and never worked. ([#2605](https://github.com/stripe/stripe-dotnet/pull/2605))
 
-⚠️ Changed
+## ⚠️ Changed
 - `IncrementalAuthorizationSupported` and `OvercaptureSupported` become non-nullable in `ChargePaymentMethodDetailsCardPresent`.
