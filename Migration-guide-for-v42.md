@@ -11,7 +11,7 @@ Of particular note: Stripe has *changed the defaults* that apply when you use a 
 * ⚠️ Remove deprecated constants from `Event`.
 
 ## Changes
-*⚠️ Generate more accurate types for `AccountSettingsPayoutsScheduleOptions.DelayDays`, `SubscriptionSchedulePhaseOptions.EndDate`, `SubscriptionSchedulePhaseOptions.StartDate`, and
+* ⚠️ More accurate types for `AccountSettingsPayoutsScheduleOptions.DelayDays`, `SubscriptionSchedulePhaseOptions.EndDate`, `SubscriptionSchedulePhaseOptions.StartDate`, and
 `SubscriptionSchedulePhaseOptions.TrialEnd`. These fields are dates or numbers that also support special signifier strings like "now". They have been changed to use `AnyOf<...>`. ([#2744](https://github.com/stripe/stripe-dotnet/pull/2744))
 * ⚠️ Change type of `AccountSettingsPayoutsScheduleOptions.MonthlyAnchor` from string to long. ([#2746](http://github.com/stripe/stripe-dotnet/pull/2746))
 * ⚠️ Make `Discount.Start` non-nullable ([#2751](https://github.com/stripe/stripe-dotnet/pull/2751))
