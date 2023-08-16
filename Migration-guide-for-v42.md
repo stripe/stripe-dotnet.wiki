@@ -1,4 +1,4 @@
-# Changes in 41.0.0 - 2022-11-16
+# Changes in 41.0.0 - 2023-08-16
 
 ### New API Version
 In v41.0.0, `stripe-dotnet` is now pinned to Stripe API version `2023-08-16`. When upgrading, please read the [API upgrade guide](https://stripe.com/docs/upgrades#2023-08-16) and review each item to determine if changes are necessary for your integration to become compatible with `2023-08-16`.
