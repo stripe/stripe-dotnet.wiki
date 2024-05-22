@@ -1,1 +1,0 @@
-This release changes the pinned API version to 2024-04-10. Please read the [API Upgrade Guide](https://stripe.com/docs/upgrades#2024-04-10) and carefully review the API changes before upgrading.
