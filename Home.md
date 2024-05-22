@@ -1,6 +1,8 @@
 Welcome to the stripe-dotnet wiki!
 
 ### Migration guides for newer major versions
+
+* [Migration guide for v44](wiki/Migration-guide-for-v44)
 * [Migration guide for v43](wiki/Migration-guide-for-v43)
 * [Migration guide for v42](wiki/Migration-guide-for-v42)
 * [Migration guide for v41](wiki/Migration-guide-for-v41)
