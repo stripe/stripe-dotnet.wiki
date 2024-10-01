@@ -179,6 +179,6 @@ In connection with separating the child service methods, the following option ty
 To migrate, switch to the new accessor and method listed above and use the new options type specified on that method.
 
 
-## Behavior Changes
+### Behavior Changes
 
 `AccountPersonsService` `AccountPersonListOptions` used to take a `PersonRelationshipListOptions` to filter on relationships.  It now takes a single relationship in a `AccountPersonRelationshipOptions` object.
