@@ -1,4 +1,4 @@
-Version 46 of Stripe.net contains a number of changes to service classes and methods. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v46.
+Version 46 of Stripe.net contains a number of breaking changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v46.
 
 #### Table of Contents
 - [Breaking changes](#breaking-changes)
@@ -8,19 +8,24 @@ Version 46 of Stripe.net contains a number of changes to service classes and met
 ## Breaking changes
 
 ### Removals
-Several obsolete properties and methods from `Service.cs` were removed:
+Several obsolete properties and methods from `Service` base class were removed:
 
 * The `BasePath` property and `ClassUrl` and `InstanceUrl` methods were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested resource.
 * `CreateEntity`, `DeleteEntity`, `GetEntity`, `ListEntities`, `ListEntitiesAutoPaging`, `UpdateEntity` were removed.  Use `Request` to make synchronous service calls.
 * `CreateEntityAsync`, `DeleteEntityAsync`, `GetEntityAsync`, `ListEntitiesAsync`, `ListEntitiesAutoPagingAsync`, `UpdateEntityAsync` methods were removed. Use `RequestAsync` to make asynchronous service calls.
 * `BaseUrl` was removed.  Use the `BaseUrl` on `RequestOptions` to pass a non-standard base URL to `Request` or `RequestAsync`
 
-Nested services are now represented as full services, with accessors defined to access the nested service from the parent service.  As a result, several obsolete properties and methods `ServiceNested.cs` were removed:
+Several obsolete properties and methods on the `ServiceNested` base class were removed:
 * `ClassUrl` and `InstanceUrl` were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested nested resource.
 * `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.  Use `Service`.`Request` to make synchronous service calls for the nested resource.
 * `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.  Use `Service`.`RequestAsync` to make asynchronous service calls for the nested resource.
 
-### Reorganization
+### Rorganization
+
+#### Stripe.Events
+The `Stripe.Events` class which exposes constants for event type strings has been renamed to `EventTypes` to resolve a namespace collision with a new `Stripe.Events` namespace.
+
+#### Renaming child services
 
 Many child and nested services were reorganized so that they are more descriptive and discoverable.
 
@@ -36,8 +41,9 @@ The following services were renamed to be prefixed with the name of their parent
 |UsageRecordSummaryService | SubscriptionItemUsageRecordSummaryService|
 |UsageRecordService | SubscriptionItemUsageRecordService|
 
-This release also separates nested child service methods into to more descriptive, self contained services. These services are called via accessors on the parent service.
-Note that this release still contains the old methods (now marked obsolete) for backwards compatibility purposes, but we encourage users to migrate to the new service accessors if possible.
+#### Seprating child service methods into new services
+
+Many nested child services were previously represented as special methods within a parent service. These methods have been moved into more descriptive, self-contained services. These services are called via new accessors on the parent service. Note that this release still contains the old methods (now marked obsolete) for backwards compatibility purposes, but we encourage users to migrate to the new service accessors if possible.
 
 |Old method| New accessor and method |
 |-- | --|
