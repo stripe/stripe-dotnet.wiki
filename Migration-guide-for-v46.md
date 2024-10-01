@@ -3,7 +3,8 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 #### Table of Contents
 - [Breaking changes](#breaking-changes)
    - [Removals](#removals)
-   - [Reorganization](#reorganization)
+   - [Reorganization](#name-changes)
+   - [Behavior Changes](#behavior-changes)
 
 ## Breaking changes
 
@@ -132,9 +133,9 @@ Many nested child services were previously represented as special methods within
 |QuoteService.ListLineItemsAutoPaging | QuoteService.LineItems.ListAutoPaging |
 |QuoteService.ListLineItemsAutoPagingAsync | QuoteService.LineItems.ListAutoPagingAsync |
 |QuoteService.ListComputedUpfrontLineItems | QuoteService.ComputedUpfrontLineItems.List |
-|QuoteService.ListComputedUpfrontLineItemsAsync |  | QuoteService.ComputedUpfrontLineItems.ListAsync |
-|QuoteService.ListComputedUpfrontLineItemsAutoPaging |  | QuoteService.ComputedUpfrontLineItems.ListAutoPaging |
-|QuoteService.ListComputedUpfrontLineItemsAutoPagingAsync |  | QuoteService.ComputedUpfrontLineItems.ListAutoPagingAsync |
+|QuoteService.ListComputedUpfrontLineItemsAsync |  QuoteService.ComputedUpfrontLineItems.ListAsync |
+|QuoteService.ListComputedUpfrontLineItemsAutoPaging |  QuoteService.ComputedUpfrontLineItems.ListAutoPaging |
+|QuoteService.ListComputedUpfrontLineItemsAutoPagingAsync |  QuoteService.ComputedUpfrontLineItems.ListAutoPagingAsync |
 |SessionService.ListLineItems | SessionService.LineItems.List |
 |SessionService.ListLineItemsAsync | SessionService.LineItems.ListAsync |
 |SessionService.ListLineItemsAutoPaging | SessionService.LineItems.ListAutoPaging |
