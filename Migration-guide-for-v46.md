@@ -1,10 +1,9 @@
-Version 46 of Stripe.net contains a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v46.
+Version 46 of Stripe.net contains a number of changes to service classes and methods. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v46.
 
 #### Table of Contents
 - [Breaking changes](#breaking-changes)
    - [Removals](#removals)
    - [Reorganization](#name-changes)
-   - [Behavior changes](#behavior-changes)
 
 ## Breaking changes
 
