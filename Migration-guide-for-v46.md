@@ -115,3 +115,13 @@ Many nested child services were previously represented as special methods within
 |Treasury.FinancialAccountService.RetrieveFeaturesAsync | Treasury.FinancialAccountService.Features.ListAsync |
 |Treasury.FinancialAccountService.UpdateFeatures | Treasury.FinancialAccountService.Features.ListAutoPaging |
 |Treasury.FinancialAccountService.UpdateFeaturesAsync | Treasury.FinancialAccountService.Features.ListAutoPagingAsync |
+
+#### Obsolete options types
+
+In connection with separating the child service methods, the following option types are obsolete and will be removed in a future release.
+* `InvoiceListLineItemsOptions`
+* `InvoiceUpdateInvoiceLineItemsOptions`
+* `SourceTransactionsGetOptions`
+* `SourceTransactionsListOptions`
+
+To migrate, switch to the new accessor and method listed above and use the new options type specified on that method.
