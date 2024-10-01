@@ -22,8 +22,8 @@ Several obsolete properties and methods on the `ServiceNested` base class were r
 
 ### Rorganization
 
-#### Stripe.Events
-The `Stripe.Events` class which exposes constants for event type strings has been renamed to `EventTypes` to resolve a namespace collision with a new `Stripe.Events` namespace.
+#### Renaming Stripe.Events to Stripe.EventTypes
+The `Stripe.Events` class which exposes constants for event type strings has been renamed to `Stripe.EventTypes` to resolve a namespace collision with a new `Stripe.Events` namespace.
 
 #### Renaming child services
 
