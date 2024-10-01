@@ -18,8 +18,8 @@ Several obsolete properties and methods from the `Service` base class were remov
 
 Several obsolete properties and methods on the `ServiceNested` base class were removed:
 * `ClassUrl` and `InstanceUrl` were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested nested resource.
-* `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.  Use `Service`.`Request` to make synchronous service calls for the nested resource.
-* `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.  Use `Service`.`RequestAsync` to make asynchronous service calls for the nested resource.
+* `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.  Use `Service.Request` to make synchronous service calls for the nested resource.
+* `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.  Use `Service.RequestAsync` to make asynchronous service calls for the nested resource.
 
 ### Reorganization
 
