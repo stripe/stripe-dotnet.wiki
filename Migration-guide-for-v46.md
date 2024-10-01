@@ -8,7 +8,7 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 ## Breaking changes
 
 ### Removals
-Several obsolete properties and methods from `Service` base class were removed:
+Several obsolete properties and methods from the `Service` base class were removed:
 
 * The `BasePath` property and `ClassUrl` and `InstanceUrl` methods were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested resource.
 * `CreateEntity`, `DeleteEntity`, `GetEntity`, `ListEntities`, `ListEntitiesAutoPaging`, `UpdateEntity` were removed.  Use `Request` to make synchronous service calls.
@@ -20,7 +20,7 @@ Several obsolete properties and methods on the `ServiceNested` base class were r
 * `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.  Use `Service`.`Request` to make synchronous service calls for the nested resource.
 * `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.  Use `Service`.`RequestAsync` to make asynchronous service calls for the nested resource.
 
-### Rorganization
+### Reorganization
 
 #### Renaming Stripe.Events to Stripe.EventTypes
 The `Stripe.Events` class which exposes constants for event type strings has been renamed to `Stripe.EventTypes` to resolve a namespace collision with a new `Stripe.Events` namespace.
