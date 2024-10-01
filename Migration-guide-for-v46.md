@@ -91,8 +91,6 @@ Options classes used to pass API specific options into the above services have b
 |UpcomingInvoiceListLineItemsOptions|InvoiceUpcomingLinesListOptions|
 |UsageRecordCreateOptions|SubscriptionItemUsageRecordCreateOptions|
 
-Additionally `PersonRelationshipListOptions` has been removed and its usage replaced with `AccountPersonRelationshipOptions`.
-
 #### Separating child service methods into new services
 
 Many nested child services were previously represented as special methods within a parent service. These methods have been moved into more descriptive, self-contained services. These services are called via new accessors on the parent service. Note that this release still contains the old methods (now marked obsolete) for backwards compatibility purposes, but we encourage users to migrate to the new service accessors if possible.
