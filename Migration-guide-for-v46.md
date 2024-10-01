@@ -104,7 +104,7 @@ Many nested child services were previously represented as special methods within
 |CreditNoteService.ListPreviewLineItemsAutoPagingAsync | CreditNoteService.PreviewLines.ListAutoPagingAsync |
 |CustomerService.CreateFundingInstructions | CustomerService.FundingInstructions.Create |
 |CustomerService.CreateFundingInstructionsAsync | CustomerService.FundingInstructions.CreateAsync |
-|CustomerService.ListPaymentMethods | CustomerPaymentMethodService | CustomerService.PaymentMethods.List |
+|CustomerService.ListPaymentMethods | CustomerService.PaymentMethods.List |
 |CustomerService.ListPaymentMethodsAsync | CustomerService.PaymentMethods.ListAsync |
 |CustomerService.ListPaymentMethodsAutoPaging | CustomerService.PaymentMethods.ListAutoPaging |
 |CustomerService.ListPaymentMethodsAutoPagingAsync | CustomerService.PaymentMethods.ListAutoPagingAsync |
@@ -123,7 +123,7 @@ Many nested child services were previously represented as special methods within
 |InvoiceService.ListUpcomingLineItems | InvoiceService.UpcomingLines.List |
 |InvoiceService.ListUpcomingLineItemsAsync | InvoiceService.UpcomingLines.ListAsync |
 |InvoiceService.ListUpcomingLineItemsAutoPaging | InvoiceService.UpcomingLines.ListAutoPaging |
-|InvoiceService.ListUpcomingLineItemsAutoPagingAsync | InvoiceUpcomingLinesService | InvoiceService.UpcomingLines.ListAutoPagingAsync |
+|InvoiceService.ListUpcomingLineItemsAutoPagingAsync | InvoiceService.UpcomingLines.ListAutoPagingAsync |
 |PaymentLinkService.ListLineItems | PaymentLinksService.LineItems.List |
 |PaymentLinkService.ListLineItemsAsync | PaymentLinksService.LineItems.ListAsync |
 |PaymentLinkService.ListLineItemsAutoPaging | PaymentLinksService.LineItems.ListAutoPaging |
