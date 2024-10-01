@@ -4,6 +4,7 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 - [Breaking changes](#breaking-changes)
    - [Removals](#removals)
    - [Reorganization](#name-changes)
+   - [Behavior Changes](#behavior-changes)
 
 ## Breaking changes
 
@@ -41,7 +42,58 @@ The following services were renamed to be prefixed with the name of their parent
 |UsageRecordSummaryService | SubscriptionItemUsageRecordSummaryService|
 |UsageRecordService | SubscriptionItemUsageRecordService|
 
-#### Seprating child service methods into new services
+#### Renaming options classes
+
+Options classes used to pass API specific options into the above services have been prefixed with the parent service name, and some Options classes for child services have been changed so that the name of the service or resource (e.g. `CustomerFundingInstructions`) comes before the verb (e.g. `Create`, `List`).  This affects the following classes:
+
+|Old name | New name|
+|-- | --|
+|AccountListOwnersOptions|AccountOwnerListOptions|
+|CalculationListLineItemsOptions|CalculationListLineItemsOptions
+|CapabilityGetOptions|AccountCapabilityGetOptions|
+|CapabilityListOptions|AccountCapabilityListOptions|
+|CapabilityUpdateOptions|AccountCapabilityUpdateOptions|
+|CashBalanceGetOptions|CustomerCashBalanceGetOptions|
+|CashBalanceUpdateOptions|CustomerCashBalanceUpdateOptions|
+|CustomerBankTransferEuBankTransferOptions|CustomerFundingInstructionsBankTransferEuBankTransferOptions|
+|CustomerBankTransferOptions|CustomerFundingInstructionsBankTransferOptions|
+|CustomerCreateFundingInstructionsOptions|CustomerFundingInstructionsCreateOptions|
+|CustomerListPaymentMethodsOptions|CustomerPaymentMethodListOptions|
+|ExternalAccountCreateOptions|AccountExternalAccountCreateOptions|
+|ExternalAccountDeleteOptions|AccountExternalAccountDeleteOptions|
+|ExternalAccountDocumentsBankAccountOwnershipVerificationOptions|AccountExternalAccountDocumentsBankAccountOwnershipVerificationOptions|
+|ExternalAccountDocumentsOptions|AccountExternalAccountDocumentsOptions|
+|ExternalAccountGetOptions|AccountExternalAccountGetOptions|
+|ExternalAccountListOptions|AccountExternalAccountListOptions|
+|ExternalAccountUpdateOptions|AccountExternalAccountUpdateOptions|
+|FinancialAccountRetrieveFeaturesOptions|FinancialAccountFeaturesGetOptions|
+|FinancialAccountUpdateFeaturesOptions|FinancialAccountFeaturesUpdateOptions|
+|LoginLinkCreateOptions|AccountLoginLinkCreateOptions|
+|PersonAdditionalTosAcceptancesAccountOptions|AccountPersonAdditionalTosAcceptancesAccountOptions|
+|PersonAdditionalTosAcceptancesOptions|AccountPersonAdditionalTosAcceptancesOptions|
+|PersonCreateOptions|AccountPersonCreateOptions|
+|PersonDeleteOptions|AccountPersonDeleteOptions|
+|PersonDocumentsCompanyAuthorizationOptions|AccountPersonDocumentsCompanyAuthorizationOptions|
+|PersonDocumentsOptions|AccountPersonDocumentsOptions|
+|PersonDocumentsPassportOptions|AccountPersonDocumentsPassportOptions|
+|PersonDocumentsVisaOptions|AccountPersonDocumentsVisaOptions|
+|PersonGetOptions|AccountPersonGetOptions|
+|PersonListOptions|AccountPersonListOptions|
+|PersonRelationshipOptions|AccountPersonRelationshipOptions|
+|PersonUpdateOptions|AccountPersonUpdateOptions|
+|PersonVerificationAdditionalDocumentOptions|AccountPersonVerificationAdditionalDocumentOptions|
+|PersonVerificationDocumentOptions|AccountPersonVerificationDocumentOptions|
+|PersonVerificationOptions|AccountPersonVerificationOptions|
+|QuoteListComputedUpfrontLineItemsOptions|QuoteComputedUpfrontLineItemsListOptions|
+|QuoteListLineItemsOptions|QuoteLineItemListOptions|
+|SessionListLineItemsOptions|SessionLineItemOptions|
+|TransactionListLineItemsOptions|TransactionLineItemListOptions|
+|UpcomingInvoiceListLineItemsOptions|InvoiceUpcomingLinesListOptions|
+|UsageRecordCreateOptions|SubscriptionItemUsageRecordCreateOptions|
+
+Additionally `PersonRelationshipListOptions` has been removed and its usage replaced with `AccountPersonRelationshipOptions`.
+
+#### Separating child service methods into new services
 
 Many nested child services were previously represented as special methods within a parent service. These methods have been moved into more descriptive, self-contained services. These services are called via new accessors on the parent service. Note that this release still contains the old methods (now marked obsolete) for backwards compatibility purposes, but we encourage users to migrate to the new service accessors if possible.
 
@@ -125,3 +177,8 @@ In connection with separating the child service methods, the following option ty
 * `SourceTransactionsListOptions`
 
 To migrate, switch to the new accessor and method listed above and use the new options type specified on that method.
+
+
+## Behavior Changes
+
+`AccountPersonsService` `AccountPersonListOptions` used to take a `PersonRelationshipListOptions` to filter on relationships.  It now takes a single relationship in a `AccountPersonRelationshipOptions` object.
