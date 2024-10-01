@@ -4,7 +4,6 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 - [Breaking changes](#breaking-changes)
    - [Removals](#removals)
    - [Reorganization](#name-changes)
-   - [Behavior Changes](#behavior-changes)
 
 ## Breaking changes
 
@@ -79,6 +78,7 @@ Options classes used to pass API specific options into the above services have b
 |PersonDocumentsVisaOptions|AccountPersonDocumentsVisaOptions|
 |PersonGetOptions|AccountPersonGetOptions|
 |PersonListOptions|AccountPersonListOptions|
+|PersonRelationshipListOptions|AccountPersonRelationshipOptions|
 |PersonRelationshipOptions|AccountPersonRelationshipOptions|
 |PersonUpdateOptions|AccountPersonUpdateOptions|
 |PersonVerificationAdditionalDocumentOptions|AccountPersonVerificationAdditionalDocumentOptions|
@@ -177,8 +177,3 @@ In connection with separating the child service methods, the following option ty
 * `SourceTransactionsListOptions`
 
 To migrate, switch to the new accessor and method listed above and use the new options type specified on that method.
-
-
-### Behavior Changes
-
-`AccountPersonsService` `AccountPersonListOptions` used to take a `PersonRelationshipListOptions` to filter on relationships.  It now takes a single relationship in a `AccountPersonRelationshipOptions` object.
