@@ -41,7 +41,7 @@ The following services were renamed to be prefixed with the name of their parent
 |UsageRecordSummaryService | SubscriptionItemUsageRecordSummaryService|
 |UsageRecordService | SubscriptionItemUsageRecordService|
 
-#### Renaming options classes
+#### Renaming Options classes
 
 Options classes used to pass API specific options into the above services have been prefixed with the parent service name, and some Options classes for child services have been changed so that the name of the service or resource (e.g. `CustomerFundingInstructions`) comes before the verb (e.g. `Create`, `List`).  This affects the following classes:
 
