@@ -3,7 +3,7 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 #### Table of Contents
 - [Breaking changes](#breaking-changes)
    - [Removals](#removals)
-   - [Reorganization](#name-changes)
+   - [Reorganization](#reorganization)
 
 ## Breaking changes
 
