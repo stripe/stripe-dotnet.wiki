@@ -88,6 +88,7 @@ Options classes used to pass API specific options into the above services have b
 |QuoteListComputedUpfrontLineItemsOptions|QuoteComputedUpfrontLineItemsListOptions|
 |QuoteListLineItemsOptions|QuoteLineItemListOptions|
 |SessionListLineItemsOptions|SessionLineItemOptions|
+|SourceTransactionsListOptions|SourceTransactionListOptions|
 |TransactionListLineItemsOptions|TransactionLineItemListOptions|
 |UpcomingInvoiceListLineItemsOptions|InvoiceUpcomingLinesListOptions|
 |UsageRecordCreateOptions|SubscriptionItemUsageRecordCreateOptions|
@@ -173,6 +174,5 @@ In connection with separating the child service methods, the following option ty
 * `InvoiceListLineItemsOptions`
 * `InvoiceUpdateInvoiceLineItemsOptions`
 * `SourceTransactionsGetOptions`
-* `SourceTransactionsListOptions`
 
 To migrate, switch to the new accessor and method listed above and use the new options type specified on that method.
