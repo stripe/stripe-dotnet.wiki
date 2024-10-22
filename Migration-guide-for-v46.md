@@ -35,7 +35,8 @@ class ThingService { // no need to derive from Service<Thing>
 
     public virtual Thing Create(ThingCreateOptions options, RequestOptions requestOptions = null)
     {
-        var content = $"..."; // represent options as a string: V1 APIs use form encoding, and V2 uses JSON
+        // represent options as a string: V1 APIs use form encoding, and V2 uses JSON
+        var content = $"...";
         var response = stripeClient.RawRequest(HttpMethod.Post, "/v1/undocumented/things", content);
         return stripeClient.Deserialize<Thing>(response.Content);
     }
