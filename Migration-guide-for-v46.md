@@ -49,7 +49,7 @@ This change removes the following `Service` base class properties and methods.  
 * The `BasePath` property and `ClassUrl` and `InstanceUrl` methods were removed.
 * `CreateEntity`, `DeleteEntity`, `GetEntity`, `ListEntities`, `ListEntitiesAutoPaging`, `UpdateEntity` were removed.
 * `CreateEntityAsync`, `DeleteEntityAsync`, `GetEntityAsync`, `ListEntitiesAsync`, `ListEntitiesAutoPagingAsync`, `UpdateEntityAsync` methods were removed.
-* `BaseUrl` was removed.  If you need to pass a non-standard base URL to a SDK service, you can use the `BaseUrl` on `RequestOptions`.
+* `BaseUrl` was removed.
 
 Similar changes were made to the `ServiceNested` base class.  If your integration relied on the following properties and methods, you can migrate your integration to use custom requests:
 * `ClassUrl` and `InstanceUrl` were removed with no direct replacement.
