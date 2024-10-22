@@ -9,17 +9,51 @@ Version 46 of Stripe.net contains a number of breaking changes. This guide will 
 ## Breaking changes
 
 ### Removals
-Several obsolete properties and methods from the `Service` base class were removed:
 
-* The `BasePath` property and `ClassUrl` and `InstanceUrl` methods were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested resource.
-* `CreateEntity`, `DeleteEntity`, `GetEntity`, `ListEntities`, `ListEntitiesAutoPaging`, `UpdateEntity` were removed.  Use `Request` to make synchronous service calls.
-* `CreateEntityAsync`, `DeleteEntityAsync`, `GetEntityAsync`, `ListEntitiesAsync`, `ListEntitiesAutoPagingAsync`, `UpdateEntityAsync` methods were removed. Use `RequestAsync` to make asynchronous service calls.
-* `BaseUrl` was removed.  Use the `BaseUrl` on `RequestOptions` to pass a non-standard base URL to `Request` or `RequestAsync`
+Prior to v46, the SDK supported deriving a custom Service implementation to wrap preview or unsupported APIs.  We've replaced this pattern with a standard interface to [make custom requests](https://github.com/stripe/stripe-dotnet/?tab=readme-ov-file#custom-requests) to the Stripe API.  To implement this change, you must create a `StripeClient` instance.  Then you can change your code in the following way:
+```csharp
+// before
 
-Several obsolete properties and methods on the `ServiceNested` base class were removed:
-* `ClassUrl` and `InstanceUrl` were removed with no direct replacement.  Instead, call `Request` or `RequestAsync` with the full path of the requested nested resource.
-* `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.  Use `Service.Request` to make synchronous service calls for the nested resource.
-* `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.  Use `Service.RequestAsync` to make asynchronous service calls for the nested resource.
+class ThingService : Service<Thing> {
+    ...
+    public override string BasePath => "/v1/undocumented/things";
+
+    public virtual Thing Create(ThingCreateOptions options, RequestOptions requestOptions = null)
+    {
+         return this.CreateEntity(options, requestOptions);
+    }
+    ...
+}
+
+// after
+
+
+class ThingService { // no need to derive from Service<Thing>
+    ...
+
+    StripeClient stripeClient = new StripeClient("{{API_KEY}}");
+
+    public virtual Thing Create(ThingCreateOptions options, RequestOptions requestOptions = null)
+    {
+        var content = $"..."; // represent options as a string: V1 APIs use form encoding, and V2 uses JSON
+        var response = stripeClient.RawRequest(HttpMethod.Post, "/v1/undocumented/things", content);
+        return stripeClient.Deserialize<Thing>(response.Content);
+    }
+    ...
+}
+```
+
+This change removes the following `Service` base class properties and methods.  In all cases, you can replicate the functionality we used to provide with these properties and methods using the custom requests interface:
+
+* The `BasePath` property and `ClassUrl` and `InstanceUrl` methods were removed.
+* `CreateEntity`, `DeleteEntity`, `GetEntity`, `ListEntities`, `ListEntitiesAutoPaging`, `UpdateEntity` were removed.
+* `CreateEntityAsync`, `DeleteEntityAsync`, `GetEntityAsync`, `ListEntitiesAsync`, `ListEntitiesAutoPagingAsync`, `UpdateEntityAsync` methods were removed.
+* `BaseUrl` was removed.  If you need to pass a non-standard base URL to a SDK service, you can use the `BaseUrl` on `RequestOptions`.
+
+Similar changes were made to the `ServiceNested` base class.  If your integration relied on the following properties and methods, you can migrate your integration to use custom requests:
+* `ClassUrl` and `InstanceUrl` were removed with no direct replacement.
+* `CreateNestedEntity`, `DeleteNestedEntity`, `GetNestedEntity`, `ListNestedEntities`, `ListNestedEntitiesAutoPaging`, `UpdateNestedEntity` methods.
+* `CreateNestedEntityAsync`, `DeleteNestedEntityAsync`, `GetNestedEntityAsync`, `ListNestedEntitiesAsync`, `ListNestedEntitiesAutoPagingAsync`, `UpdateNestedEntityAsync method` methods.
 
 ### Reorganization
 
