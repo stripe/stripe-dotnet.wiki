@@ -1,4 +1,4 @@
-The v49 of the .NET SDK uses the API version `2025-03-31.basil`. If the format of this API version looks new to you, see our [new API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process)
+The v48 of the .NET SDK uses the API version `2025-03-31.basil`. If the format of this API version looks new to you, see our [new API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process)
 
 The new API version comes with a quite a few breaking changes, most notably:
 * Billing changes: We removed or reorganized a number of capabilities, including legacy usage-based billing and a migration from the Upcoming Invoice API to the Create Preview API. Many of these breaking changes are preparing our APIs for future updates later this year in the Basil release.
@@ -7,6 +7,6 @@ The new API version comes with a quite a few breaking changes, most notably:
 
 Please review our [API changelog for 2025-03-31.basil](https://docs.stripe.com/changelog/basil#2025-03-31.basil) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
 
-The [.NET SDK specific changelog for v49](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1800---2025-04-01) will have the corresponding changes in the SDKs as well as SDK specific breaking changes.
+The [.NET SDK specific changelog for v48](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1800---2025-04-01) will have the corresponding changes in the SDKs as well as SDK specific breaking changes.
 
 We have also added System.Text.Json support for serializing Stripe.net entities and objects for applications running on .NET 6 and above. So do check that out!
