@@ -9,6 +9,7 @@ Below is a list of major versions of the stripe-dotnet library (going back till 
 
 Major version | API Version | Changelog
 -----|----|-----
+49 | 2025-09-30.clover | [Changelog for v49](https://github.com/stripe/stripe-dotnet/blob/master/CHANGELOG.md#4900---2025-09-30)
 48 | 2025-03-31.basil | [Migration guide for v48](https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v48)
 47 | 2024-10-28.acacia | [Changelog for v47](https://github.com/stripe/stripe-dotnet/blob/master/CHANGELOG.md#4700---2024-10-29)
 46 | 2024-09-30.acacia | [Migration guide for v46](https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v46)
