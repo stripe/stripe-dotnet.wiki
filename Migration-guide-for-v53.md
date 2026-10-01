@@ -53,5 +53,3 @@ var account = client.V2.Core.Accounts.Update(accountId, options);
 ```
 
 V1 addresses continue to use the shared V1 address option types.
-
-
